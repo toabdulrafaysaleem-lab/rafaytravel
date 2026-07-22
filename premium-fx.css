@@ -1,0 +1,773 @@
+/* ============================================================
+   Travel Trip — ULTRA PREMIUM ANIMATIONS PACK v5
+   Website ko bilkul stunning bana dega
+   index.html mein Card_open_3d.css ke BAAD add karo:
+   <link rel="stylesheet" href="premium-fx.css">
+   ============================================================ */
+
+/* ============================================================
+   0. ROOT VARIABLES
+   ============================================================ */
+:root {
+  --glow-teal:   rgba(100,255,218,0.55);
+  --glow-blue:   rgba(14,165,233,0.5);
+  --glow-gold:   rgba(245,158,11,0.5);
+  --glow-violet: rgba(167,139,250,0.5);
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-smooth: cubic-bezier(0.23,1,0.32,1);
+}
+
+/* ============================================================
+   1. MAGNETIC CARD TILT (3D on hover)
+   Country cards / package cards pe super 3D tilt effect
+   ============================================================ */
+
+.country-card,
+.package-card,
+.hotel-card,
+.blog-card,
+.stat-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s var(--ease-smooth),
+              box-shadow 0.18s var(--ease-smooth);
+  cursor: pointer;
+}
+
+/* Sheen layer inside card */
+.country-card::before,
+.package-card::before,
+.hotel-card::before,
+.blog-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.12) 0%,
+    transparent 50%,
+    rgba(255,255,255,0.04) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.country-card:hover::before,
+.package-card:hover::before,
+.hotel-card:hover::before,
+.blog-card:hover::before {
+  opacity: 1;
+}
+
+.country-card:hover,
+.package-card:hover,
+.hotel-card:hover,
+.blog-card:hover {
+  box-shadow:
+    0 28px 60px rgba(2,12,27,0.55),
+    0 0 0 1px rgba(100,255,218,0.18),
+    0 0 50px rgba(100,255,218,0.08);
+  z-index: 10;
+}
+
+/* ============================================================
+   2. AURORA HERO BACKGROUND
+   Hero section ke peeche slow-moving aurora effect
+   ============================================================ */
+
+#view-home .hero-section {
+  position: relative;
+  overflow: hidden;
+}
+
+#view-home .hero-section::before {
+  content: '';
+  position: absolute;
+  width: 160%;
+  height: 160%;
+  top: -30%;
+  left: -30%;
+  background:
+    radial-gradient(ellipse 60% 45% at 20% 40%, rgba(100,255,218,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(14,165,233,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 50% 20%, rgba(167,139,250,0.07) 0%, transparent 70%);
+  animation: auroraShift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes auroraShift {
+  0%   { transform: translate(0,0) rotate(0deg) scale(1); }
+  33%  { transform: translate(3%,4%) rotate(3deg) scale(1.05); }
+  66%  { transform: translate(-4%,2%) rotate(-2deg) scale(0.97); }
+  100% { transform: translate(2%,-3%) rotate(4deg) scale(1.04); }
+}
+
+/* ============================================================
+   3. FLOATING HERO TEXT WORDS
+   Hero heading ke words ek ek karke fly in karte hain
+   ============================================================ */
+
+@keyframes wordFlyIn {
+  0%  { opacity:0; transform: translateY(30px) rotateX(-40deg); filter: blur(6px); }
+  100%{ opacity:1; transform: translateY(0) rotateX(0); filter: blur(0); }
+}
+
+.hero-title .word {
+  display: inline-block;
+  opacity: 0;
+  animation: wordFlyIn 0.65s var(--ease-spring) both;
+}
+
+/* ============================================================
+   4. GLOWING BORDER CARDS (on scroll appear)
+   Cards scroll mein aate waqt glow ke saath appear hoti hain
+   ============================================================ */
+
+@keyframes cardReveal {
+  0%  { opacity:0; transform: translateY(45px) scale(0.94); filter: blur(4px); }
+  60% { opacity:1; filter: blur(0); }
+  100%{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+.tt-reveal {
+  opacity: 0;
+}
+.tt-reveal.tt-visible {
+  animation: cardReveal 0.65s var(--ease-spring) both;
+}
+
+/* Stagger delays for grid items */
+.tt-reveal:nth-child(1) { animation-delay: 0.00s; }
+.tt-reveal:nth-child(2) { animation-delay: 0.08s; }
+.tt-reveal:nth-child(3) { animation-delay: 0.16s; }
+.tt-reveal:nth-child(4) { animation-delay: 0.24s; }
+.tt-reveal:nth-child(5) { animation-delay: 0.32s; }
+.tt-reveal:nth-child(6) { animation-delay: 0.40s; }
+.tt-reveal:nth-child(7) { animation-delay: 0.48s; }
+.tt-reveal:nth-child(8) { animation-delay: 0.56s; }
+
+/* ============================================================
+   5. NAV LINK NEON UNDERLINE
+   Nav links pe hover: neon sliding underline
+   ============================================================ */
+
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  right: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, #64ffda, #0ea5e9);
+  border-radius: 2px;
+  transition: left 0.3s var(--ease-smooth), right 0.3s var(--ease-smooth);
+  box-shadow: 0 0 8px #64ffda;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  left: 0;
+  right: 0;
+}
+
+/* ============================================================
+   6. STAT COUNTER PULSE
+   Homepage stats (countries, packages etc.) ke numbers bounce
+   ============================================================ */
+
+@keyframes statNumberPop {
+  0%  { transform: scale(0.5); opacity:0; }
+  70% { transform: scale(1.15); }
+  100%{ transform: scale(1); opacity:1; }
+}
+
+.stat-number,
+.counter-value,
+[class*="stat-"] h3,
+[class*="stat-"] .number {
+  animation: statNumberPop 0.8s var(--ease-spring) both;
+}
+
+/* ============================================================
+   7. SHIMMER LOADING SKELETON
+   Images load hone tak beautiful shimmer
+   ============================================================ */
+
+@keyframes shimmerSlide {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton,
+.country-card img[loading],
+img:not([src]) {
+  background: linear-gradient(
+    90deg,
+    rgba(23,42,69,0.5) 25%,
+    rgba(100,255,218,0.06) 50%,
+    rgba(23,42,69,0.5) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmerSlide 1.4s infinite;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   8. BUTTON PARTICLE BURST (click pe)
+   Buttons click karne pe tiny particles shoot hoti hain
+   ============================================================ */
+
+@keyframes particleBurst {
+  0%   { transform:translate(0,0) scale(1); opacity:1; }
+  100% { transform:translate(var(--tx,30px), var(--ty,-30px)) scale(0); opacity:0; }
+}
+
+.btn-particle {
+  position:absolute;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  pointer-events: none;
+  animation: particleBurst 0.5s ease-out forwards;
+  z-index: 999;
+}
+
+/* ============================================================
+   9. HERO BADGE FLOATING PILLS
+   "20 Countries" jaise badges hero mein float karte hain
+   ============================================================ */
+
+@keyframes pillFloat {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%     { transform: translateY(-8px) rotate(2deg); }
+}
+@keyframes pillFloat2 {
+  0%,100% { transform: translateY(0) rotate(3deg); }
+  50%     { transform: translateY(-10px) rotate(-2deg); }
+}
+@keyframes pillFloat3 {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%     { transform: translateY(-6px) rotate(3deg); }
+}
+
+.tt-float-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(100,255,218,0.25);
+  background: rgba(100,255,218,0.08);
+  color: #64ffda;
+  box-shadow: 0 4px 20px rgba(100,255,218,0.12);
+  backdrop-filter: blur(8px);
+}
+.tt-float-pill:nth-child(1) { animation: pillFloat  3.5s ease-in-out infinite; }
+.tt-float-pill:nth-child(2) { animation: pillFloat2 4.2s ease-in-out 0.5s infinite; }
+.tt-float-pill:nth-child(3) { animation: pillFloat3 3.8s ease-in-out 1s infinite; }
+
+/* ============================================================
+   10. GRADIENT TEXT ANIMATION
+   Headings pe flowing gradient color effect
+   ============================================================ */
+
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tt-gradient-text,
+.hero-title span,
+.section-title span,
+.logo span {
+  background: linear-gradient(
+    270deg,
+    #64ffda, #0ea5e9, #0ea5e9, #0ea5e9, #64ffda
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 5s ease infinite;
+}
+
+/* ============================================================
+   11. CARD IMAGE ZOOM + COLOR OVERLAY on hover
+   ============================================================ */
+
+.country-card .card-img-wrapper,
+.package-card .card-img-wrapper,
+.hotel-card .card-img-wrapper,
+.blog-card .card-img {
+  overflow: hidden;
+  position: relative;
+}
+
+.country-card .card-img-wrapper img,
+.package-card .card-img-wrapper img,
+.hotel-card .card-img-wrapper img,
+.blog-card .card-img img,
+.country-card img,
+.package-card img,
+.hotel-card img,
+.blog-card img {
+  transition: transform 0.5s var(--ease-smooth), filter 0.5s ease;
+  will-change: transform;
+}
+
+.country-card:hover img,
+.package-card:hover img,
+.hotel-card:hover img,
+.blog-card:hover img {
+  transform: scale(1.09) rotate(0.8deg);
+  filter: saturate(1.3) brightness(1.1);
+}
+
+/* Overlay tint on hover */
+.country-card .card-img-wrapper::after,
+.package-card .card-img-wrapper::after,
+.hotel-card .card-img-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(100,255,218,0.12) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+}
+.country-card:hover .card-img-wrapper::after,
+.package-card:hover .card-img-wrapper::after,
+.hotel-card:hover .card-img-wrapper::after {
+  opacity: 1;
+}
+
+/* ============================================================
+   12. HEADER SCROLL GLASS BLUR (dynamic)
+   Header scroll pe frosted glass ultra sharp ho jata hai
+   ============================================================ */
+
+#main-header {
+  transition: background 0.4s ease, box-shadow 0.4s ease,
+              backdrop-filter 0.4s ease;
+}
+
+#main-header.scrolled {
+  background: rgba(10,25,47,0.92) !important;
+  backdrop-filter: blur(24px) saturate(1.8) !important;
+  box-shadow:
+    0 1px 0 rgba(100,255,218,0.08),
+    0 8px 32px rgba(0,0,0,0.4) !important;
+}
+
+.light-theme #main-header.scrolled {
+  background: rgba(248,250,252,0.92) !important;
+}
+
+/* ============================================================
+   13. PREMIUM SCROLL PROGRESS BAR
+   Page top pe thin neon progress line
+   ============================================================ */
+
+#tt-scroll-progress {
+  display: none !important;
+}
+@keyframes progressGradient {
+  0%  { background-position: 0% 0%; }
+  100%{ background-position: 200% 0%; }
+}
+
+/* ============================================================
+   14. DESTINATION FLAG BOUNCE
+   Country flag emoji hover pe bounce karta hai
+   ============================================================ */
+
+@keyframes flagBounce {
+  0%,100%{ transform: rotate(0deg) scale(1); }
+  20%    { transform: rotate(-10deg) scale(1.2); }
+  40%    { transform: rotate(10deg) scale(1.15); }
+  60%    { transform: rotate(-5deg) scale(1.1); }
+  80%    { transform: rotate(5deg) scale(1.05); }
+}
+
+.country-flag,
+.flag-emoji {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  cursor: default;
+}
+.country-flag:hover,
+.flag-emoji:hover {
+  animation: flagBounce 0.6s ease both;
+}
+
+/* ============================================================
+   15. STAR RATING SPARKLE
+   Rating stars pe twinkle effect
+   ============================================================ */
+
+@keyframes starTwinkle {
+  0%,100%{ transform: scale(1) rotate(0); filter: brightness(1); }
+  50%    { transform: scale(1.3) rotate(15deg); filter: brightness(1.8); }
+}
+
+.star-rating .star,
+.rating-star,
+[class*="star"] {
+  display: inline-block;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+.star-rating .star:nth-child(2),
+.rating-star:nth-child(2) { animation-delay: 0.15s; }
+.star-rating .star:nth-child(3),
+.rating-star:nth-child(3) { animation-delay: 0.30s; }
+.star-rating .star:nth-child(4),
+.rating-star:nth-child(4) { animation-delay: 0.45s; }
+.star-rating .star:nth-child(5),
+.rating-star:nth-child(5) { animation-delay: 0.60s; }
+
+/* ============================================================
+   16. FOOTER WAVE TOP BORDER
+   Footer ke upar animated wave line
+   ============================================================ */
+
+#main-footer {
+  position: relative;
+}
+#main-footer::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    #64ffda 20%,
+    #0ea5e9 40%,
+    #0ea5e9 60%,
+    #0ea5e9 80%,
+    transparent 100%
+  );
+  animation: footerWave 4s ease-in-out infinite;
+}
+@keyframes footerWave {
+  0%,100%{ background-position: 0 0; opacity:0.7; }
+  50%    { background-position: 100px 0; opacity:1; }
+}
+
+/* ============================================================
+   17. PRELOADER UPGRADE
+   Preloader airplane ke around orbit ring
+   ============================================================ */
+
+@keyframes orbitSpin {
+  from{ transform: rotate(0deg) translateX(50px) rotate(0deg); }
+  to  { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+}
+@keyframes orbitSpin2 {
+  from{ transform: rotate(180deg) translateX(70px) rotate(-180deg); }
+  to  { transform: rotate(540deg) translateX(70px) rotate(-540deg); }
+}
+
+.preloader-content {
+  position: relative;
+}
+
+.preloader-content::before,
+.preloader-content::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  margin-top: -4px; margin-left: -4px;
+}
+.preloader-content::before {
+  background: #64ffda;
+  animation: orbitSpin 2s linear infinite;
+  box-shadow: 0 0 12px #64ffda;
+}
+.preloader-content::after {
+  background: #0ea5e9;
+  animation: orbitSpin2 3s linear infinite;
+  box-shadow: 0 0 12px #0ea5e9;
+}
+
+/* ============================================================
+   18. SEARCH BOX GLOW FOCUS
+   Search input focus pe laser beam glow
+   ============================================================ */
+
+.search-box {
+  transition: box-shadow 0.35s ease, transform 0.25s var(--ease-spring);
+}
+.search-box:focus-within {
+  box-shadow:
+    0 0 0 2px rgba(100,255,218,0.35),
+    0 0 20px rgba(100,255,218,0.15),
+    0 0 40px rgba(100,255,218,0.06);
+  transform: scale(1.02);
+}
+
+/* ============================================================
+   19. MOBILE DRAWER SLIDE + BLUR
+   Mobile menu drawer ke liye premium slide
+   ============================================================ */
+
+.drawer-overlay {
+  backdrop-filter: blur(0px);
+  transition: backdrop-filter 0.4s ease;
+}
+.drawer-overlay.open {
+  backdrop-filter: blur(12px);
+}
+
+/* ============================================================
+   20. BOOKING FORM SUCCESS PULSE
+   Booking confirm hone pe green pulse ring
+   ============================================================ */
+
+@keyframes successRing {
+  0%  { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
+  70% { box-shadow: 0 0 0 20px rgba(16,185,129,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+.booking-success,
+.tt-success-state {
+  animation: successRing 1.2s ease-out 3;
+  border-color: var(--color-success) !important;
+}
+
+/* ============================================================
+   21. COUNTRY CARD — PARALLAX EMOJI FLAG
+   Flag emoji card pe mouse move se subtle shift
+   ============================================================ */
+
+.country-card .card-flag-layer {
+  display: inline-block;
+  font-size: 2.8rem;
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+
+/* ============================================================
+   22. GLASS MORPHISM BADGE GLOW
+   Package badges (Student, Family etc) pe glow pulse
+   ============================================================ */
+
+@keyframes badgeGlow {
+  0%,100%{ box-shadow: 0 0 8px var(--glow-teal); }
+  50%    { box-shadow: 0 0 18px var(--glow-teal), 0 0 30px var(--glow-teal); }
+}
+
+.package-badge,
+.country-badge,
+[class*="-badge"],
+.tt-badge {
+  animation: badgeGlow 2.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   23. SECTION TITLE ENTRANCE
+   Section headings scroll mein slide-up ke saath aate hain
+   ============================================================ */
+
+@keyframes titleSlideUp {
+  0%  { opacity:0; transform: translateY(24px) skewY(1.5deg); }
+  100%{ opacity:1; transform: translateY(0) skewY(0); }
+}
+
+.section-title,
+.section-heading,
+h2[class*="title"],
+h2[class*="heading"] {
+  animation: titleSlideUp 0.7s var(--ease-spring) both;
+}
+
+/* ============================================================
+   24. PRICE TAG SHINE EFFECT
+   Pricing pe continuous shimmer stripe
+   ============================================================ */
+
+@keyframes priceShimmer {
+  0%  { background-position: -100% 0; }
+  100%{ background-position: 200% 0; }
+}
+
+.price-val,
+.package-price,
+.hotel-price,
+[class*="price"] {
+  position: relative;
+  display: inline-block;
+}
+.price-val::after,
+.package-price::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.22) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: -100% 0;
+  border-radius: inherit;
+  animation: priceShimmer 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
+   25. CURSOR RING (custom cursor upgrade)
+   ============================================================ */
+
+#tt-cursor-dot {
+  transition: transform 0.1s ease, background 0.3s ease;
+}
+#tt-cursor-dot:hover {
+  transform: scale(2.5) !important;
+  background: #0ea5e9 !important;
+}
+#tt-cursor-ring {
+  transition: transform 0.25s var(--ease-smooth),
+              width 0.25s ease, height 0.25s ease,
+              border-color 0.3s ease;
+}
+
+/* Ring expands on hover over clickables */
+a:hover ~ #tt-cursor-ring,
+button:hover ~ #tt-cursor-ring {
+  transform: scale(1.8) !important;
+  border-color: #0ea5e9 !important;
+}
+
+/* ============================================================
+   26. WHATSAPP / CONTACT BUTTON HEARTBEAT
+   Contact buttons pe heartbeat animation
+   ============================================================ */
+
+@keyframes heartBeat {
+  0%,100%{ transform: scale(1); }
+  14%    { transform: scale(1.2); }
+  28%    { transform: scale(1); }
+  42%    { transform: scale(1.15); }
+  70%    { transform: scale(1); }
+}
+
+.btn-whatsapp,
+.contact-cta,
+.btn-contact,
+[href*="wa.me"],
+[href*="whatsapp"] {
+  animation: heartBeat 2.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   27. PAGE VIEW TRANSITION (slide + fade)
+   Views switch hone pe smooth wipe effect
+   ============================================================ */
+
+@keyframes viewIn {
+  0%  { opacity:0; transform: translateX(24px) scale(0.98); }
+  100%{ opacity:1; transform: translateX(0) scale(1); }
+}
+@keyframes viewOut {
+  0%  { opacity:1; transform: translateX(0); }
+  100%{ opacity:0; transform: translateX(-24px); }
+}
+
+.page-view:not(.hidden) {
+  animation: viewIn 0.45s var(--ease-smooth) both;
+}
+
+/* ============================================================
+   28. NEON BORDER ON ACTIVE NAV
+   ============================================================ */
+
+.nav-link.active {
+  color: var(--accent-color) !important;
+  text-shadow: 0 0 10px rgba(100,255,218,0.5);
+}
+
+/* ============================================================
+   29. TOOLTIP APPEAR ANIMATION
+   ============================================================ */
+
+@keyframes tooltipPop {
+  0%  { opacity:0; transform:translateX(-50%) translateY(6px) scale(0.9); }
+  100%{ opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+}
+
+[data-tooltip]:hover::before {
+  animation: tooltipPop 0.25s var(--ease-spring) both;
+}
+
+/* ============================================================
+   30. AMBIENT PARTICLES (global floating dots)
+   ============================================================ */
+
+@keyframes ambientDot {
+  0%   { transform: translateY(100vh) translateX(0) scale(0); opacity:0; }
+  10%  { opacity:0.6; transform: translateY(90vh) translateX(0) scale(1); }
+  90%  { opacity:0.3; }
+  100% { transform: translateY(-10vh) translateX(var(--ax,20px)) scale(0.5); opacity:0; }
+}
+
+.tt-ambient-dot {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--accent-color);
+  z-index: 0;
+  animation: ambientDot var(--ad,12s) ease-in-out var(--adl,0s) infinite;
+  opacity: 0;
+}
+
+/* ============================================================
+   LIGHT THEME OVERRIDES
+   ============================================================ */
+
+.light-theme .country-card:hover,
+.light-theme .package-card:hover,
+.light-theme .hotel-card:hover,
+.light-theme .blog-card:hover {
+  box-shadow:
+    0 24px 50px rgba(148,163,184,0.35),
+    0 0 0 1px rgba(13,148,136,0.2),
+    0 0 40px rgba(13,148,136,0.06);
+}
+
+.light-theme #tt-scroll-progress {
+  box-shadow: 0 0 8px rgba(13,148,136,0.6);
+}
+
+/* ============================================================
+   REDUCED MOTION RESPECT
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

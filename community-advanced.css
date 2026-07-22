@@ -1,0 +1,303 @@
+/* ============================================================
+   Travel Trip — Community Advanced Upgrade — Styles
+   INDEX.HTML mein </head> se pehle, style.css ke BAAD add karo:
+   <link rel="stylesheet" href="community-advanced.css">
+   ============================================================ */
+
+/* ── Toolbar: search + sort ── */
+#tt-community-toolbar {
+  margin-bottom: 1.25rem;
+}
+
+.tt-community-search-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+#tt-community-search {
+  flex: 1;
+  min-width: 200px;
+  background-color: var(--input-bg, #0d1e36);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--border-radius-sm, 8px);
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  font-size: 0.85rem;
+}
+#tt-community-search:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.15);
+}
+
+#tt-community-sort {
+  background-color: var(--input-bg, #0d1e36);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--border-radius-sm, 8px);
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+/* ── Trending destination chips ── */
+.tt-community-trending {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tt-trending-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.tt-trending-chip {
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  color: var(--text-secondary);
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tt-trending-chip span {
+  color: var(--accent-color);
+  font-weight: 800;
+  margin-left: 3px;
+}
+.tt-trending-chip:hover,
+.tt-trending-chip.active {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  color: var(--text-primary);
+}
+
+/* ── No search results ── */
+.tt-community-no-results {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: 2rem 0;
+}
+
+/* ── Verified traveler badge ── */
+.tt-verified-badge {
+  font-size: 0.78rem;
+  vertical-align: middle;
+}
+
+/* ── Reaction bar (extra emoji reactions below the like/actions row) ── */
+.tt-reaction-bar {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1.25rem 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tt-reaction-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.65rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tt-reaction-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: var(--border-color-hover);
+}
+.tt-reaction-btn.active {
+  background: rgba(var(--accent-rgb), 0.14);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* ── Comment toggle + share row ── */
+.tt-post-extra-actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0 1.25rem 0.9rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.tt-comment-toggle-btn,
+.tt-share-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+.tt-comment-toggle-btn:hover,
+.tt-share-btn:hover {
+  color: var(--accent-color);
+}
+
+/* ── Comments thread ── */
+.tt-comments-wrap {
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.12);
+}
+.tt-comments-wrap.hidden { display: none; }
+
+.tt-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.tt-no-comments {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.tt-comment-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.tt-comment-avatar {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-gradient, linear-gradient(135deg, #64ffda, #0ea5e9));
+  color: var(--bg-darkest, #020c1b);
+  font-weight: 800;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tt-comment-body {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.tt-comment-author {
+  color: var(--accent-color);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.tt-comment-text {
+  color: var(--text-secondary);
+}
+.tt-comment-time {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tt-comment-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.tt-comment-input {
+  flex: 1;
+  background-color: var(--input-bg, #0d1e36);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius-sm, 8px);
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+}
+.tt-comment-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+.tt-comment-send-btn {
+  background: var(--accent-gradient, linear-gradient(135deg, #64ffda, #0ea5e9));
+  color: var(--bg-darkest, #020c1b);
+  border: none;
+  padding: 0 1.1rem;
+  border-radius: var(--border-radius-sm, 8px);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.tt-comment-send-btn:hover { transform: translateY(-1px); }
+
+.tt-comment-login-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.tt-comment-login-note a {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* ── Image Lightbox ── */
+#tt-community-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 12, 27, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 999998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.25s ease;
+  cursor: zoom-out;
+}
+#tt-community-lightbox.hidden { display: none !important; }
+
+#tt-lightbox-img {
+  max-width: 90vw;
+  max-height: 88vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+#tt-lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+#tt-lightbox-close:hover { color: var(--accent-color); }
+
+@media (max-width: 640px) {
+  .tt-community-search-row { flex-direction: column; }
+  #tt-community-sort { width: 100%; }
+}

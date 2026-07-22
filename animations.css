@@ -1,0 +1,3065 @@
+/* ============================================================
+   Travel Trip — Premium Animations Layer
+   Add this AFTER style.css in index.html:
+   <link rel="stylesheet" href="animations.css">
+   ============================================================ */
+
+/* ============================================================
+   1. EXTRA KEYFRAMES
+   ============================================================ */
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Counter number roll */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Particle float up */
+@keyframes particleRise {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.7; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(var(--drift, 20px)) scale(0); opacity: 0; }
+}
+
+/* Horizontal flying airplane */
+@keyframes flyAcross {
+  0%   { transform: translateX(-120px) translateY(0); opacity: 0; }
+  5%   { opacity: 1; }
+  45%  { transform: translateX(45vw) translateY(-30px); }
+  55%  { transform: translateX(55vw) translateY(-30px); }
+  95%  { opacity: 1; }
+  100% { transform: translateX(110vw) translateY(0); opacity: 0; }
+}
+
+/* Ripple expand */
+@keyframes rippleExpand {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* Scroll reveal from left */
+@keyframes revealLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scroll reveal from right */
+@keyframes revealRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scroll reveal scale up */
+@keyframes revealScale {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Scroll reveal from bottom (stronger) */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Gradient shimmer on text */
+@keyframes textShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Glow pulse ring */
+@keyframes glowRing {
+  0%, 100% { box-shadow: 0 0 0   0   rgba(var(--accent-rgb), 0.4); }
+  50%       { box-shadow: 0 0 30px 10px rgba(var(--accent-rgb), 0.1); }
+}
+
+/* Bounce in */
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Smooth parallax — controlled via JS scroll */
+@keyframes heroParallax {
+  to { transform: translateY(var(--parallax-y, 0px)); }
+}
+
+/* Tilt shimmer sweep on cards */
+@keyframes cardShimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* Number counter tick animation */
+@keyframes numTick {
+  0%  { transform: translateY(-100%); opacity: 0; }
+  20% { transform: translateY(0);    opacity: 1; }
+  80% { transform: translateY(0);    opacity: 1; }
+  100%{ transform: translateY(100%); opacity: 0; }
+}
+
+/* ============================================================
+   2. SCROLL REVEAL SYSTEM
+   Adds .tt-reveal class to elements — JS triggers .tt-revealed
+   ============================================================ */
+
+.tt-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Directions */
+.tt-reveal[data-dir="up"] {
+  transform: translateY(60px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tt-reveal[data-dir="left"] {
+  transform: translateX(-50px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tt-reveal[data-dir="right"] {
+  transform: translateX(50px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tt-reveal[data-dir="scale"] {
+  transform: scale(0.85);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Delays */
+.tt-reveal[data-delay="1"] { transition-delay: 0.1s; }
+.tt-reveal[data-delay="2"] { transition-delay: 0.2s; }
+.tt-reveal[data-delay="3"] { transition-delay: 0.3s; }
+.tt-reveal[data-delay="4"] { transition-delay: 0.4s; }
+.tt-reveal[data-delay="5"] { transition-delay: 0.5s; }
+.tt-reveal[data-delay="6"] { transition-delay: 0.6s; }
+
+/* Triggered state */
+.tt-reveal.tt-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   3. FLOATING PARTICLES CANVAS (Hero Background)
+   ============================================================ */
+
+#tt-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   4. FLYING AIRPLANE BANNER
+   ============================================================ */
+
+.tt-airplane-banner {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: flyAcross 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 2s;
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.6));
+}
+
+.tt-airplane-banner svg {
+  width: 52px;
+  height: 52px;
+  fill: var(--accent-color);
+  opacity: 0.85;
+}
+
+/* Contrail behind the plane */
+.tt-airplane-banner::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(to left, rgba(var(--accent-rgb), 0.5), transparent);
+}
+
+/* ============================================================
+   5. HERO PARALLAX EFFECT
+   ============================================================ */
+
+.hero-bg-img {
+  transition: none !important;
+  will-change: transform;
+}
+
+/* ============================================================
+   6. SHIMMER GRADIENT HERO TITLE
+   ============================================================ */
+
+.hero-title {
+  background: linear-gradient(
+    90deg,
+    var(--text-primary) 20%,
+    var(--accent-color) 40%,
+    #0ea5e9 55%,
+    var(--text-primary) 70%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 4s linear infinite;
+}
+
+/* ============================================================
+   7. TYPING TEXT ANIMATION (Hero tagline)
+   ============================================================ */
+
+.tt-typing-text {
+  display: inline;
+}
+
+.tt-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--accent-color);
+  margin-left: 2px;
+  vertical-align: middle;
+  border-radius: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+
+/* ============================================================
+   8. COUNTER ANIMATION (Stats Section)
+   ============================================================ */
+
+.tt-counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  animation: countUp 0.6s ease both;
+}
+
+/* ============================================================
+   9. BUTTON RIPPLE (Enhanced)
+   ============================================================ */
+
+.tt-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleExpand 0.6s linear;
+  background: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  margin-left: -30px;
+}
+
+/* ============================================================
+   10. PACKAGE / COUNTRY CARD GLOW ON HOVER
+   ============================================================ */
+
+.package-card,
+.country-card,
+.blog-card,
+.hotel-card-item {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer sweep on hover */
+.package-card::before,
+.country-card::before,
+.blog-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(var(--accent-rgb), 0.08) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  background-position: -200% 0;
+  transition: background-position 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.package-card:hover::before,
+.country-card:hover::before,
+.blog-card:hover::before {
+  background-position: 200% 0;
+}
+
+/* Glow border pulse on hover */
+.package-card:hover,
+.country-card:hover {
+  animation: glowRing 1.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   11. STAT CARD BOUNCE IN (Admin + About)
+   ============================================================ */
+
+.stat-card.tt-bounce {
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   12. PAGE VIEW TRANSITION
+   ============================================================ */
+
+.page-view:not(.hidden) {
+  animation: revealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ============================================================
+   13. SECTION TITLE SHIMMER UNDERLINE
+   ============================================================ */
+
+.section-title {
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-title.tt-revealed::after,
+.tt-revealed .section-title::after {
+  width: 60%;
+}
+
+/* For text-center wrappers */
+.text-center .section-title::after {
+  width: 0;
+}
+
+.text-center .tt-revealed .section-title::after,
+.text-center.tt-revealed .section-title::after {
+  width: 60%;
+}
+
+/* ============================================================
+   14. HEADER SCROLL SHRINK (Enhanced)
+   ============================================================ */
+
+#main-header {
+  transition: padding 0.4s ease,
+              box-shadow 0.4s ease,
+              background 0.4s ease !important;
+}
+
+#main-header.tt-header-shrunk {
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ============================================================
+   15. MODAL BOUNCE IN
+   ============================================================ */
+
+.modal-card {
+  animation: bounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   16. TOAST SLIDE IN (replaces inline style)
+   ============================================================ */
+
+#tt-toast {
+  animation: slideInToast 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateX(80px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ============================================================
+   17. BOOKING STEP TRANSITION
+   ============================================================ */
+
+.booking-step.active {
+  animation: revealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* ============================================================
+   18. FILTER BADGE ACTIVE BOUNCE
+   ============================================================ */
+
+.filter-badge.active,
+.pkg-tab.active,
+.country-filter-btn.active {
+  animation: bounceIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   19. FOOTER LINKS HOVER EFFECT (enhanced)
+   ============================================================ */
+
+.footer-links a {
+  position: relative;
+}
+
+.footer-links a::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover::before {
+  width: 100%;
+}
+
+/* ============================================================
+   20. IMAGE LAZY BLUR REVEAL
+   ============================================================ */
+
+img.tt-lazy {
+  filter: blur(8px);
+  transition: filter 0.6s ease;
+}
+
+img.tt-lazy.tt-loaded {
+  filter: blur(0);
+}
+
+/* ============================================================
+   21. BACKGROUND AURORA EFFECT (Hero)
+   ============================================================ */
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 60%, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  animation: auroraShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes auroraShift {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ============================================================
+   22. NAV LINK UNDERLINE SLIDE
+   ============================================================ */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-color);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   23. SCROLL PROGRESS BAR (top of page)
+   ============================================================ */
+
+#tt-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent-gradient);
+  z-index: 10001;
+  transition: width 0.1s linear;
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+}
+
+/* ============================================================
+   24. HERO CONTENT STAGGERED ENTRANCE
+   ============================================================ */
+
+.tagline {
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.hero-title {
+  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both,
+             textShimmer 4s linear 1.5s infinite;
+}
+
+.hero-subtitle {
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.category-quick-filters {
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+.hero-cta-group {
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+}
+
+/* ============================================================
+   25. REDUCED MOTION OVERRIDE
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-reveal,
+  .tt-airplane-banner,
+  .hero-title,
+  #tt-particles-canvas,
+  .hero::before {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+  }
+}
+/* ============================================================
+   PRO ANIMATIONS — PART 2
+   3D Tilt, Custom Cursor, Magnetic Buttons, Page Transition,
+   Glitch Text, Skeleton Loading, Marquee, Confetti, Wave Dividers,
+   Odometer Stats, Grain Texture, Scroll-Linked Hero Zoom
+   ============================================================ */
+
+/* ============================================================
+   26. CUSTOM ANIMATED CURSOR
+   ============================================================ */
+
+* { cursor: none !important; }
+
+#tt-cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, background 0.2s ease, width 0.2s ease, height 0.2s ease;
+  will-change: left, top;
+}
+
+#tt-cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.2s ease,
+              background 0.2s ease;
+  will-change: left, top;
+}
+
+/* Cursor hover states — applied via JS */
+body.cursor-hover #tt-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-color);
+}
+body.cursor-hover #tt-cursor-ring {
+  width: 52px;
+  height: 52px;
+  border-color: var(--accent-color);
+  background: rgba(var(--accent-rgb), 0.06);
+}
+body.cursor-click #tt-cursor-dot {
+  transform: translate(-50%, -50%) scale(0.5);
+}
+body.cursor-click #tt-cursor-ring {
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+/* ============================================================
+   27. PAGE TRANSITION — AIRPLANE SWOOSH
+   ============================================================ */
+
+/* Container — hides old strips, just holds the plane overlay */
+#tt-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  /* no flex — overlay approach */
+  background: transparent;
+}
+
+/* Hide the 5 old strips completely */
+.tt-curtain-strip {
+  display: none !important;
+}
+
+/* ── Airplane element injected by JS ── */
+.tt-plane-transition {
+  position: fixed;
+  top: 50%;
+  left: -160px;
+  transform: translateY(-50%);
+  z-index: 99992;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+/* The SVG plane icon */
+.tt-plane-transition svg {
+  width: 90px;
+  height: 90px;
+  fill: var(--accent-color, #0ea5e9);
+  filter: drop-shadow(0 0 18px rgba(14,165,233,0.8))
+          drop-shadow(0 0 6px rgba(14,165,233,0.5));
+}
+
+/* Contrail / trail behind plane */
+.tt-plane-transition::before {
+  content: '';
+  position: absolute;
+  right: 82px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 220px;
+  height: 3px;
+  background: linear-gradient(to left,
+    rgba(14,165,233,0.7) 0%,
+    rgba(14,165,233,0.15) 60%,
+    transparent 100%
+  );
+  border-radius: 2px;
+}
+
+/* Secondary thinner contrail */
+.tt-plane-transition::after {
+  content: '';
+  position: absolute;
+  right: 82px;
+  top: calc(50% + 8px);
+  transform: translateY(-50%);
+  width: 160px;
+  height: 1.5px;
+  background: linear-gradient(to left,
+    rgba(14,165,233,0.4) 0%,
+    transparent 80%
+  );
+  border-radius: 2px;
+}
+
+/* ── Fly-in: enter from left, zoom across screen ── */
+@keyframes planeFlyIn {
+  0%   { left: -160px; opacity: 0; }
+  5%   { opacity: 1; }
+  100% { left: calc(100vw + 160px); opacity: 1; }
+}
+
+/* ── Screen flash / sweep that follows the plane ── */
+@keyframes sweepFlash {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Overlay that dims/tints the screen while plane is mid-flight */
+.tt-plane-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99991;
+  pointer-events: none;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Active state applied by JS */
+#tt-page-curtain.tt-curtain-in .tt-plane-transition {
+  animation: planeFlyIn 2.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+#tt-page-curtain.tt-curtain-in .tt-plane-overlay {
+  animation: sweepFlash 2.25s ease both;
+}
+
+/* Out state — just fade overlay away (plane already gone) */
+#tt-page-curtain.tt-curtain-out .tt-plane-overlay {
+  animation: sweepFlash 0.9s ease reverse both;
+}
+#tt-page-curtain.tt-curtain-out .tt-plane-transition {
+  opacity: 0;
+}
+
+/* ============================================================
+   28. 3D CARD TILT (Mouse Tracking)
+   Applied via JS — just the base transform setup here
+   ============================================================ */
+
+.package-card,
+.country-card,
+.blog-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.3s ease !important;
+}
+
+.package-card .card-tilt-inner,
+.country-card .card-tilt-inner,
+.blog-card .card-tilt-inner {
+  transform: translateZ(12px);
+  will-change: transform;
+}
+
+/* ============================================================
+   29. MAGNETIC BUTTON BASE
+   JS handles the actual movement, CSS does the transition
+   ============================================================ */
+
+.btn {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease,
+              background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease !important;
+}
+
+/* ============================================================
+   30. GLITCH TEXT EFFECT (Hero Title on hover)
+   ============================================================ */
+
+.hero-title {
+  position: relative;
+}
+
+.hero-title:hover {
+  animation: revealUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.5s both,
+             textShimmer 4s linear 1.5s infinite,
+             glitchMain 0.4s steps(2) !important;
+}
+
+@keyframes glitchMain {
+  0%   { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+  10%  { clip-path: inset(10% 0 80% 0); transform: translate(3px, 0); }
+  20%  { clip-path: inset(25% 0 60% 0); transform: translate(-3px, 0); }
+  30%  { clip-path: inset(45% 0 40% 0); transform: translate(3px, 0); }
+  40%  { clip-path: inset(60% 0 25% 0); transform: translate(-2px, 0); }
+  50%  { clip-path: inset(75% 0 10% 0); transform: translate(2px, 0); }
+  60%  { clip-path: inset(85% 0 5% 0);  transform: translate(-1px, 0); }
+  70%  { clip-path: inset(90% 0 0 0);   transform: translate(0, 0); }
+  100% { clip-path: none; transform: translate(0, 0); }
+}
+
+/* Glitch pseudo layers */
+.hero-title::before,
+.hero-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  background: inherit;
+  background-size: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-title:hover::before {
+  opacity: 0.8;
+  animation: glitchTop 0.4s steps(2) both;
+  color: #64ffda;
+  text-shadow: -2px 0 #ff006e;
+}
+
+.hero-title:hover::after {
+  opacity: 0.6;
+  animation: glitchBot 0.4s steps(2) both;
+  color: #0ea5e9;
+  text-shadow: 2px 0 #ff006e;
+}
+
+@keyframes glitchTop {
+  0%   { clip-path: inset(0 0 85% 0); transform: translate(-4px, -2px); }
+  25%  { clip-path: inset(5% 0 75% 0); transform: translate(4px, -1px); }
+  50%  { clip-path: inset(15% 0 60% 0); transform: translate(-3px, 0); }
+  75%  { clip-path: inset(30% 0 45% 0); transform: translate(2px, 1px); }
+  100% { clip-path: none; transform: translate(0); opacity: 0; }
+}
+
+@keyframes glitchBot {
+  0%   { clip-path: inset(70% 0 0 0); transform: translate(4px, 2px); }
+  25%  { clip-path: inset(60% 0 10% 0); transform: translate(-4px, 1px); }
+  50%  { clip-path: inset(45% 0 25% 0); transform: translate(3px, 0); }
+  75%  { clip-path: inset(25% 0 40% 0); transform: translate(-2px, -1px); }
+  100% { clip-path: none; transform: translate(0); opacity: 0; }
+}
+
+/* ============================================================
+   31. SKELETON LOADING SCREENS
+   ============================================================ */
+
+@keyframes skeletonWave {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.tt-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    rgba(var(--accent-rgb), 0.05) 37%,
+    var(--bg-secondary) 63%
+  );
+  background-size: 800px 100%;
+  animation: skeletonWave 1.4s ease infinite;
+  border-radius: var(--border-radius-sm);
+}
+
+.tt-skeleton-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 0;
+  overflow: hidden;
+}
+
+.tt-skeleton-img {
+  width: 100%;
+  height: 200px;
+}
+
+.tt-skeleton-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tt-skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+}
+
+.tt-skeleton-line.short { width: 60%; }
+.tt-skeleton-line.medium { width: 80%; }
+.tt-skeleton-line.full { width: 100%; }
+.tt-skeleton-line.title { height: 20px; width: 85%; }
+
+/* ============================================================
+   32. INFINITE MARQUEE STRIP
+   ============================================================ */
+
+.tt-marquee-section {
+  overflow: hidden;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+/* Fade edges */
+.tt-marquee-section::before,
+.tt-marquee-section::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.tt-marquee-section::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-secondary), transparent);
+}
+.tt-marquee-section::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-secondary), transparent);
+}
+
+.tt-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+  gap: 0;
+}
+
+.tt-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.tt-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.tt-marquee-item:hover { color: var(--accent-color); }
+.tt-marquee-item .flag { font-size: 1.4rem; }
+.tt-marquee-dot {
+  width: 4px; height: 4px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   33. CONFETTI CANVAS (Booking Success)
+   ============================================================ */
+
+#tt-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99997;
+  display: none;
+}
+
+/* ============================================================
+   34. NOISE GRAIN TEXTURE OVERLAY
+   ============================================================ */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99996;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grainDrift 0.5s steps(1) infinite;
+}
+
+@keyframes grainDrift {
+  0%   { background-position: 0 0; }
+  25%  { background-position: -50px 25px; }
+  50%  { background-position: 25px -50px; }
+  75%  { background-position: -25px 50px; }
+  100% { background-position: 50px -25px; }
+}
+
+/* ============================================================
+   35. ODOMETER / SLOT-MACHINE STATS
+   ============================================================ */
+
+.tt-odometer {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-odometer-digit {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.2em;
+  overflow: hidden;
+  position: relative;
+}
+
+.tt-odometer-col {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tt-odometer-col span {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ============================================================
+   36. WAVE SVG SECTION DIVIDERS
+   ============================================================ */
+
+.tt-wave-divider {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin: 0;
+}
+
+.tt-wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+.tt-wave-divider.flip {
+  transform: rotate(180deg);
+}
+
+/* ============================================================
+   37. SCROLL-LINKED HERO ZOOM OUT
+   Already handled in JS via transform on .hero-bg-img
+   Extra CSS for smooth feel
+   ============================================================ */
+
+.hero-bg-img {
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+/* ============================================================
+   38. HEART BURST / WISHLIST ANIMATION
+   ============================================================ */
+
+@keyframes heartBurst {
+  0%   { transform: scale(1); }
+  20%  { transform: scale(1.4); }
+  40%  { transform: scale(0.9); }
+  60%  { transform: scale(1.2); }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heartParticle {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--px), var(--py)) scale(0); opacity: 0; }
+}
+
+.tt-heart-burst {
+  animation: heartBurst 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.tt-heart-particle {
+  position: absolute;
+  font-size: 14px;
+  pointer-events: none;
+  animation: heartParticle 0.6s ease-out both;
+}
+
+/* ============================================================
+   39. STAGGERED DIAGONAL WAVE CARD ENTRANCE
+   ============================================================ */
+
+.tt-wave-entrance {
+  opacity: 0;
+  transform: translateY(40px) rotate(2deg);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tt-wave-entrance.tt-revealed {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+/* ============================================================
+   41. WATER WAVE HERO DIVIDER
+   ============================================================ */
+
+.tt-wave-hero {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.tt-wave-hero svg {
+  display: block;
+  width: 200%;
+  height: 70px;
+  animation: waveSlide 6s linear infinite;
+}
+
+@keyframes waveSlide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.tt-wave-hero path {
+  fill: var(--bg-primary, #0f172a);
+  opacity: 0.9;
+}
+
+/* ============================================================
+   42. MAGNETIC BUTTONS
+   ============================================================ */
+
+.tt-magnetic {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1) !important;
+  will-change: transform;
+}
+
+/* ============================================================
+   43. SPOTLIGHT CURSOR GLOW
+   ============================================================ */
+
+.tt-spotlight {
+  position: fixed;
+  pointer-events: none;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--accent-rgb, 14,165,233), 0.07) 0%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  top: 0;
+  left: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+}
+
+/* ============================================================
+   44. WORLD MAP PING ANIMATION
+   ============================================================ */
+
+@keyframes mapPing {
+  0%   { transform: scale(0.8); opacity: 1; }
+  70%  { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+
+@keyframes mapPingDot {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+.tt-map-pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  cursor: pointer;
+}
+
+.tt-map-pin-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent-color, #0ea5e9);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: mapPingDot 2s ease-in-out infinite;
+  z-index: 2;
+  box-shadow: 0 0 6px rgba(var(--accent-rgb,14,165,233),0.8);
+}
+
+.tt-map-pin-ring {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--accent-color, #0ea5e9);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  animation: mapPing 2s ease-out infinite;
+  opacity: 0;
+}
+
+.tt-map-pin:nth-child(2) .tt-map-pin-dot { animation-delay: 0.4s; }
+.tt-map-pin:nth-child(2) .tt-map-pin-ring { animation-delay: 0.4s; }
+.tt-map-pin:nth-child(3) .tt-map-pin-dot { animation-delay: 0.8s; }
+.tt-map-pin:nth-child(3) .tt-map-pin-ring { animation-delay: 0.8s; }
+.tt-map-pin:nth-child(4) .tt-map-pin-dot { animation-delay: 1.2s; }
+.tt-map-pin:nth-child(4) .tt-map-pin-ring { animation-delay: 1.2s; }
+.tt-map-pin:nth-child(5) .tt-map-pin-dot { animation-delay: 1.6s; }
+.tt-map-pin:nth-child(5) .tt-map-pin-ring { animation-delay: 1.6s; }
+
+/* ============================================================
+   45. STAR RATING FILL ANIMATION
+   ============================================================ */
+
+@keyframes starFill {
+  0%   { opacity: 0; transform: scale(0.4) rotate(-30deg); }
+  60%  { transform: scale(1.25) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.tt-star {
+  display: inline-block;
+  color: var(--accent-color, #0ea5e9);
+  opacity: 0;
+  font-size: 1.1rem;
+}
+
+.tt-star.tt-star-visible {
+  animation: starFill 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.tt-star:nth-child(1).tt-star-visible { animation-delay: 0.0s; }
+.tt-star:nth-child(2).tt-star-visible { animation-delay: 0.08s; }
+.tt-star:nth-child(3).tt-star-visible { animation-delay: 0.16s; }
+.tt-star:nth-child(4).tt-star-visible { animation-delay: 0.24s; }
+.tt-star:nth-child(5).tt-star-visible { animation-delay: 0.32s; }
+
+/* ============================================================
+   46. HOTEL CARD FLIP
+   ============================================================ */
+
+.tt-flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.tt-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tt-flip-card:hover .tt-flip-inner,
+.tt-flip-card.tt-flipped .tt-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.tt-flip-front,
+.tt-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: inherit;
+}
+
+.tt-flip-back {
+  transform: rotateY(180deg);
+  background: var(--bg-secondary, #1e293b);
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.tt-flip-back .flip-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.tt-flip-back .flip-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.tt-flip-back .flip-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.tt-flip-back .flip-features {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.tt-flip-back .flip-btn {
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.4rem;
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.tt-flip-back .flip-btn:hover { opacity: 0.85; }
+
+/* ============================================================
+   47. FLOATING WHATSAPP BUTTON
+   ============================================================ */
+
+@keyframes waBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  20%       { transform: translateY(-10px) scale(1.05); }
+  40%       { transform: translateY(0) scale(1); }
+  60%       { transform: translateY(-5px) scale(1.02); }
+  80%       { transform: translateY(0) scale(1); }
+}
+
+@keyframes waRipple {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+#tt-whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: auto;
+  width: 42px;
+  height: 42px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  animation: none;
+  box-shadow: 0 2px 10px rgba(37,211,102,0.35);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+#tt-whatsapp-btn:hover {
+  animation: none;
+  transform: scale(1.1);
+}
+
+#tt-whatsapp-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+#tt-whatsapp-btn::before {
+  content: none;
+}
+
+#tt-whatsapp-btn::after {
+  content: none;
+}
+
+/* Tooltip on hover */
+#tt-whatsapp-btn .wa-tooltip {
+  position: absolute;
+  right: 68px;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#tt-whatsapp-btn:hover .wa-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================================
+   48. SMOOTH THEME TOGGLE RIPPLE
+   ============================================================ */
+
+.tt-theme-ripple {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99989;
+  transform: scale(0);
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.7s ease;
+  opacity: 1;
+}
+
+.tt-theme-ripple.expanding {
+  transform: scale(1);
+}
+
+.tt-theme-ripple.fading {
+  opacity: 0;
+}
+
+/* ============================================================
+   49. PRICE TAG POP ANIMATION
+   ============================================================ */
+
+@keyframes pricePop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.18) rotate(-2deg); }
+  55%  { transform: scale(0.95) rotate(1deg); }
+  75%  { transform: scale(1.07) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.tt-price-pop {
+  display: inline-block;
+  cursor: default;
+  transition: color 0.2s ease;
+}
+
+.tt-price-pop:hover {
+  animation: pricePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  color: var(--accent-color);
+}
+
+/* ============================================================
+   50. BOOKING SUCCESS FIREWORKS + CONFETTI BURST
+   ============================================================ */
+
+@keyframes fireworkLaunch {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(-80px) scale(0); opacity: 0; }
+}
+
+@keyframes fireworkSpark {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+}
+
+.tt-firework-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  animation: fireworkSpark 0.8s ease-out both;
+}
+
+/* ============================================================
+   40. REDUCED MOTION — ALL NEW ANIMATIONS
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  * { cursor: auto !important; }
+  #tt-cursor-dot, #tt-cursor-ring { display: none !important; }
+  #tt-page-curtain { display: none !important; }
+  .tt-plane-transition { display: none !important; }
+  .tt-plane-overlay { display: none !important; }
+  .tt-marquee-track { animation: none !important; }
+  body::after { display: none !important; }
+  .hero-title:hover { animation: textShimmer 4s linear infinite !important; }
+  .hero-title::before, .hero-title::after { display: none !important; }
+}
+
+/* ============================================================
+   PRO ANIMATIONS — PART 3
+   Neon Glow Cards, Liquid Button, 3D Hero Depth, Morphing Blob,
+   Stagger Grid Pop, Neon Text Pulse, Parallax Layers,
+   Country Card Holographic Shine, Section Cinematic Reveal,
+   Floating Labels, Tab Slide Indicator, Magnetic Nav Glow
+   ============================================================ */
+
+/* ============================================================
+   51. HOLOGRAPHIC CARD SHINE (Country & Package Cards)
+   ============================================================ */
+
+@keyframes holoShine {
+  0%   { background-position: -200% -200%; }
+  100% { background-position: 200% 200%; }
+}
+
+.country-card,
+.package-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.country-card::after,
+.package-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255,255,255,0.04) 30%,
+    rgba(var(--accent-rgb),0.09) 40%,
+    rgba(14,165,233,0.08) 50%,
+    rgba(139,92,246,0.06) 60%,
+    transparent 70%
+  );
+  background-size: 300% 300%;
+  background-position: -200% -200%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.country-card:hover::after,
+.package-card:hover::after {
+  opacity: 1;
+  animation: holoShine 1.8s ease infinite;
+}
+
+/* ============================================================
+   52. NEON GLOW BORDER ON ACTIVE CARDS
+   ============================================================ */
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 6px  rgba(var(--accent-rgb), 0.3),
+      0 0 20px rgba(var(--accent-rgb), 0.15),
+      inset 0 0 10px rgba(var(--accent-rgb), 0.03);
+  }
+  50% {
+    box-shadow:
+      0 0 14px rgba(var(--accent-rgb), 0.55),
+      0 0 40px rgba(var(--accent-rgb), 0.25),
+      inset 0 0 15px rgba(var(--accent-rgb), 0.06);
+  }
+}
+
+.country-card:hover,
+.package-card:hover {
+  animation: neonPulse 2s ease-in-out infinite !important;
+  border-color: rgba(var(--accent-rgb), 0.35) !important;
+}
+
+/* ============================================================
+   53. LIQUID MORPH BUTTON
+   ============================================================ */
+
+@keyframes liquidMorph {
+  0%   { border-radius: 8px; }
+  20%  { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+  40%  { border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%; }
+  60%  { border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%; }
+  80%  { border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%; }
+  100% { border-radius: 8px; }
+}
+
+.btn-accent:hover {
+  animation: liquidMorph 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+/* ============================================================
+   54. STAGGER POP — Country Grid on Page Enter
+   ============================================================ */
+
+@keyframes staggerPop {
+  0%   { opacity: 0; transform: scale(0.75) translateY(30px); }
+  70%  { transform: scale(1.04) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.country-grid .country-card:nth-child(1)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.05s both; }
+.country-grid .country-card:nth-child(2)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.10s both; }
+.country-grid .country-card:nth-child(3)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.15s both; }
+.country-grid .country-card:nth-child(4)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.20s both; }
+.country-grid .country-card:nth-child(5)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.25s both; }
+.country-grid .country-card:nth-child(6)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.30s both; }
+.country-grid .country-card:nth-child(7)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.35s both; }
+.country-grid .country-card:nth-child(8)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.40s both; }
+.country-grid .country-card:nth-child(9)  { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.45s both; }
+.country-grid .country-card:nth-child(10) { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.50s both; }
+.country-grid .country-card:nth-child(11) { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.55s both; }
+.country-grid .country-card:nth-child(12) { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.60s both; }
+.country-grid .country-card:nth-child(n+13) { animation: staggerPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.65s both; }
+
+/* ============================================================
+   55. MORPHING BLOB BACKGROUND (Hero Decoration)
+   ============================================================ */
+
+@keyframes blobMorph1 {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+  25%       { border-radius: 30% 70% 70% 30% / 30% 50% 50% 70%; transform: rotate(90deg) scale(1.05); }
+  50%       { border-radius: 50% 50% 30% 70% / 50% 30% 70% 50%; transform: rotate(180deg) scale(0.97); }
+  75%       { border-radius: 70% 30% 50% 50% / 40% 70% 30% 60%; transform: rotate(270deg) scale(1.03); }
+}
+
+@keyframes blobMorph2 {
+  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: rotate(0deg) scale(1); }
+  33%       { border-radius: 70% 30% 40% 60% / 60% 40% 70% 30%; transform: rotate(120deg) scale(1.08); }
+  66%       { border-radius: 30% 70% 60% 40% / 50% 60% 40% 50%; transform: rotate(240deg) scale(0.95); }
+}
+
+.tt-blob {
+  position: absolute;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  filter: blur(60px);
+  opacity: 0.12;
+  pointer-events: none;
+  will-change: border-radius, transform;
+}
+
+.tt-blob-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-color, #0ea5e9);
+  top: -100px;
+  right: -100px;
+  animation: blobMorph1 12s ease-in-out infinite;
+  z-index: 0;
+}
+
+.tt-blob-2 {
+  width: 400px;
+  height: 400px;
+  background: #8b5cf6;
+  bottom: -80px;
+  left: -80px;
+  animation: blobMorph2 15s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* ============================================================
+   56. CINEMATIC PAGE REVEAL (per view section)
+   ============================================================ */
+
+@keyframes cinematicReveal {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+}
+
+@keyframes cinematicFadeUp {
+  0%   { opacity: 0; transform: translateY(80px) scale(0.96); filter: blur(6px); }
+  60%  { filter: blur(0px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+}
+
+.page-view:not(.hidden) .section-title {
+  animation: cinematicReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-view:not(.hidden) > section:first-of-type > .container > *:not(.section-title) {
+  animation: cinematicFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* ============================================================
+   57. NEON TEXT GLOW (Section Titles)
+   ============================================================ */
+
+@keyframes neonTextGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 6px  rgba(var(--accent-rgb), 0.4),
+      0 0 20px rgba(var(--accent-rgb), 0.2);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(var(--accent-rgb), 0.7),
+      0 0 40px rgba(var(--accent-rgb), 0.35),
+      0 0 80px rgba(var(--accent-rgb), 0.15);
+  }
+}
+
+.section-title.tt-revealed {
+  animation: neonTextGlow 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   58. DEPTH PARALLAX LAYERS (Scroll linked via CSS vars)
+   ============================================================ */
+
+.tt-parallax-slow {
+  transform: translateY(calc(var(--scroll-y, 0) * -0.08px));
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+
+.tt-parallax-med {
+  transform: translateY(calc(var(--scroll-y, 0) * -0.15px));
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+
+.tt-parallax-fast {
+  transform: translateY(calc(var(--scroll-y, 0) * -0.25px));
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+
+/* ============================================================
+   59. CARD IMAGE ZOOM + COLOR SHIFT ON HOVER
+   ============================================================ */
+
+@keyframes imgColorShift {
+  0%   { filter: saturate(1) brightness(1); }
+  100% { filter: saturate(1.25) brightness(1.08) contrast(1.05); }
+}
+
+.country-card .card-img,
+.blog-card .card-img,
+.hotel-card-item img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.4s ease !important;
+}
+
+.country-card:hover .card-img,
+.blog-card:hover .card-img,
+.hotel-card-item:hover img {
+  transform: scale(1.08) !important;
+  filter: saturate(1.25) brightness(1.08) contrast(1.05) !important;
+}
+
+/* ============================================================
+   60. FLOATING NAV GLOW (Active link beacon)
+   ============================================================ */
+
+@keyframes navBeacon {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+  50%       { box-shadow: 0 2px 12px 0 rgba(var(--accent-rgb), 0.35); }
+}
+
+.nav-link.active {
+  animation: navBeacon 2.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   61. STAT NUMBER EXPLOSION EFFECT
+   ============================================================ */
+
+@keyframes statExplode {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.22) rotate(-3deg); color: var(--accent-color); }
+  55%  { transform: scale(0.95) rotate(2deg); }
+  75%  { transform: scale(1.10) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.stat-card.tt-bounce .stat-number {
+  animation: statExplode 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+/* ============================================================
+   62. BLOG CARD LIFT + SHADOW DEPTH
+   ============================================================ */
+
+@keyframes cardLift {
+  0%   { transform: translateY(0) scale(1);
+         box-shadow: 0 2px 16px rgba(0,0,0,0.15); }
+  100% { transform: translateY(-8px) scale(1.015);
+         box-shadow: 0 20px 60px rgba(0,0,0,0.30),
+                     0 0 30px rgba(var(--accent-rgb),0.10); }
+}
+
+.blog-card {
+  transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+
+.blog-card:hover {
+  animation: none !important;
+  transform: translateY(-8px) scale(1.015) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.30),
+              0 0 30px rgba(var(--accent-rgb),0.10) !important;
+}
+
+/* ============================================================
+   63. MODAL CINEMATIC ENTRANCE
+   ============================================================ */
+
+@keyframes modalSlideIn {
+  0%   { opacity: 0; transform: scale(0.88) translateY(40px); filter: blur(4px); }
+  60%  { filter: blur(0px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+}
+
+.modal-card {
+  animation: modalSlideIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+/* ============================================================
+   64. COUNTRY DETAIL PAGE — HERO IMAGE KEN BURNS
+   ============================================================ */
+
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translate(0%, 0%); }
+  25%  { transform: scale(1.06) translate(-1%, -0.5%); }
+  50%  { transform: scale(1.10) translate(1%, 0.5%); }
+  75%  { transform: scale(1.06) translate(-0.5%, 1%); }
+  100% { transform: scale(1)    translate(0%, 0%); }
+}
+
+.country-hero-img,
+.country-banner-img {
+  animation: kenBurns 14s ease-in-out infinite alternate !important;
+  transform-origin: center center;
+}
+
+/* ============================================================
+   65. FILTER BADGE MAGNETIC HOVER
+   ============================================================ */
+
+@keyframes badgeHoverBounce {
+  0%   { transform: scale(1) translateY(0); }
+  40%  { transform: scale(1.12) translateY(-3px); }
+  70%  { transform: scale(0.97) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.filter-badge:hover:not(.active),
+.country-filter-btn:hover:not(.active),
+.pkg-tab:hover:not(.active) {
+  animation: badgeHoverBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   66. HEADER LOGO PULSE ON LOAD
+   ============================================================ */
+
+@keyframes logoPulseIn {
+  0%   { opacity: 0; transform: scale(0.5) rotate(-10deg); filter: blur(8px); }
+  60%  { transform: scale(1.08) rotate(2deg); filter: blur(0); }
+  80%  { transform: scale(0.97) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+}
+
+.logo {
+  animation: logoPulseIn 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+/* ============================================================
+   67. INPUT FOCUS GLOW (Forms & Search)
+   ============================================================ */
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow:
+    0 0 0 2px rgba(var(--accent-rgb), 0.25),
+    0 0 16px rgba(var(--accent-rgb), 0.12) !important;
+  border-color: var(--accent-color) !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* ============================================================
+   68. TAB SLIDE ACTIVE INDICATOR (Booking & Package tabs)
+   ============================================================ */
+
+.payment-tabs,
+.pkg-tabs {
+  position: relative;
+}
+
+.payment-tab.active::after,
+.pkg-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-gradient, var(--accent-color));
+  border-radius: 2px;
+  animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideIn {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ============================================================
+   69. FOOTER REVEAL CURTAIN
+   ============================================================ */
+
+@keyframes footerReveal {
+  0%   { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+#main-footer {
+  animation: footerReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-play-state: paused;
+}
+
+#main-footer.tt-revealed {
+  animation-play-state: running;
+}
+
+/* ============================================================
+   70. PRELOADER PLANE ORBIT EXIT
+   ============================================================ */
+
+@keyframes preloaderExit {
+  0%   { opacity: 1; transform: scale(1); }
+  60%  { transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(0.88) translateY(-30px); }
+}
+
+.preloader-overlay.hiding {
+  animation: preloaderExit 0.6s cubic-bezier(0.4, 0, 1, 1) both !important;
+}
+
+/* ============================================================
+   71. SEARCH BAR EXPAND ANIMATION
+   ============================================================ */
+
+@keyframes searchExpand {
+  from { transform: scaleX(0.7); opacity: 0.5; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.search-box:focus-within {
+  animation: searchExpand 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   72. HERO STATS TICKER REEL
+   ============================================================ */
+
+@keyframes tickerReel {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+
+.tt-ticker-item {
+  animation: tickerReel 3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ============================================================
+   73. GLASS CARD FROST EFFECT
+   ============================================================ */
+
+.tt-glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* ============================================================
+   74. HOVER SPOTLIGHT ON CARDS (mouse-position glow)
+   ============================================================ */
+
+.country-card,
+.package-card,
+.blog-card,
+.hotel-card-item {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.country-card:hover,
+.package-card:hover,
+.blog-card:hover {
+  background-image: radial-gradient(
+    circle 200px at var(--mouse-x) var(--mouse-y),
+    rgba(var(--accent-rgb), 0.06),
+    transparent 80%
+  );
+}
+
+/* ============================================================
+   75. REDUCED MOTION — PART 3 OVERRIDES
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .country-card::after,
+  .package-card::after,
+  .country-card:hover,
+  .package-card:hover,
+  .blog-card:hover,
+  .btn-accent:hover,
+  .nav-link.active,
+  .tt-blob,
+  .section-title.tt-revealed,
+  .country-hero-img,
+  .country-banner-img,
+  .stat-card.tt-bounce .stat-number,
+  .logo,
+  .preloader-overlay.hiding,
+  .search-box:focus-within {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .country-grid .country-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* ============================================================
+   ====  NEW PREMIUM ANIMATIONS PACK — TRAVEL TRIP  ==========
+   76. WAVE SECTION DIVIDERS
+   77. CONFETTI BURST ON BOOKING SUCCESS
+   78. MAP PIN DROP ANIMATION
+   79. WHATSAPP CHAT BUBBLE PULSE
+   80. STAR RATING ANIMATED FILL
+   81. ANIMATED PROGRESS BARS
+   82. TILT 3D CARD EFFECT (Enhanced)
+   83. SCROLL WAVE PARALLAX
+   84. SKELETON LOADING SHIMMER (Enhanced)
+   85. HERO IMAGE ZOOM ON SCROLL
+   86. FLOATING SOCIAL BUTTONS
+   87. NOTIFICATION BELL SHAKE
+   88. GRADIENT BORDER ROTATE
+   89. TYPEWRITER HEADING EFFECT
+   90. PRICE TAG BOUNCE
+   ============================================================ */
+
+/* ============================================================
+   76. WAVE SECTION DIVIDERS
+   ============================================================ */
+
+.tt-wave-divider {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.tt-wave-divider svg {
+  display: block;
+  width: 100%;
+  animation: waveSway 6s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+@keyframes waveSway {
+  0%   { transform: scaleX(1) translateX(0); }
+  50%  { transform: scaleX(1.04) translateX(-1%); }
+  100% { transform: scaleX(1) translateX(0); }
+}
+
+/* Auto wave between every section */
+.section-padding + .section-padding::before {
+  content: '';
+  display: block;
+  height: 60px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='rgba(100,255,218,0.04)' d='M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") center/cover no-repeat;
+  animation: waveSway 5s ease-in-out infinite alternate;
+}
+
+/* ============================================================
+   77. CONFETTI BURST (JS-injected particles)
+   ============================================================ */
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(var(--sy, 200px)) translateX(var(--sx, 50px)) rotate(var(--rot, 360deg)) scale(0.3); opacity: 0; }
+}
+
+.tt-confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 99998;
+  animation: confettiFall 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Bigger celebration burst ring */
+@keyframes burstRing {
+  0%   { transform: scale(0); opacity: 0.8; }
+  60%  { opacity: 0.4; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+.tt-burst-ring {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--accent-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  animation: burstRing 0.8s ease-out both;
+}
+
+/* ============================================================
+   78. MAP PIN DROP ANIMATION
+   ============================================================ */
+
+@keyframes pinDrop {
+  0%   { transform: translateY(-40px) scale(0.7); opacity: 0; }
+  60%  { transform: translateY(6px) scale(1.1); opacity: 1; }
+  80%  { transform: translateY(-4px) scale(0.97); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes pinShadow {
+  0%   { transform: translateX(-50%) scaleX(0.3); opacity: 0; }
+  60%  { opacity: 0.4; }
+  100% { transform: translateX(-50%) scaleX(1); opacity: 0.2; }
+}
+
+@keyframes pinPulseRing {
+  0%   { transform: translate(-50%, -50%) scale(0.6); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+.tt-map-pin {
+  position: relative;
+  display: inline-block;
+  animation: pinDrop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  cursor: pointer;
+}
+
+.tt-map-pin svg {
+  width: 36px;
+  height: 36px;
+  fill: var(--accent-color);
+  filter: drop-shadow(0 4px 8px rgba(var(--accent-rgb), 0.5));
+}
+
+.tt-map-pin::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 20px;
+  height: 6px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+  animation: pinShadow 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.tt-map-pin::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent-color);
+  border-radius: 50%;
+  animation: pinPulseRing 1.5s ease-out 0.5s infinite;
+  pointer-events: none;
+}
+
+/* Apply to country cards */
+.country-card:hover .country-flag {
+  animation: pinDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================
+   79. WHATSAPP CHAT BUBBLE PULSE
+   ============================================================ */
+
+@keyframes whatsappFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30%       { transform: translateY(-8px) scale(1.05); }
+  60%       { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes whatsappGlow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50%       { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6), 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+
+@keyframes chatBubbleIn {
+  0%   { opacity: 0; transform: scale(0.5) translateY(10px); transform-origin: bottom right; }
+  70%  { transform: scale(1.05) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Floating WhatsApp button */
+.tt-whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: auto;
+  z-index: 9990;
+  width: 42px;
+  height: 42px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  animation: none;
+  box-shadow: 0 2px 10px rgba(37,211,102,0.35);
+  transition: transform 0.2s ease;
+}
+
+.tt-whatsapp-float:hover {
+  transform: scale(1.15) !important;
+  animation-play-state: paused !important;
+}
+
+.tt-whatsapp-float svg {
+  width: 22px;
+  height: 22px;
+  fill: white;
+}
+
+/* Tooltip label */
+.tt-whatsapp-float::before {
+  content: 'Chat on WhatsApp';
+  position: absolute;
+  right: 70px;
+  background: #25D366;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  font-family: var(--font-primary);
+}
+
+.tt-whatsapp-float:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Unread badge */
+.tt-whatsapp-float .tt-wa-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  background: #ef4444;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 2s both;
+}
+
+/* ============================================================
+   80. STAR RATING ANIMATED FILL
+   ============================================================ */
+
+@keyframes starPop {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60%  { transform: scale(1.3) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.9) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes starShine {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0)); }
+  50%       { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.8)); }
+}
+
+.tt-star-rating {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.tt-star-rating .tt-star {
+  color: var(--color-star);
+  font-size: 1.1rem;
+  display: inline-block;
+  opacity: 0;
+  animation: starPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+             starShine 2s ease-in-out 1s infinite;
+}
+
+.tt-star-rating .tt-star:nth-child(1) { animation-delay: 0.1s, 1.1s; }
+.tt-star-rating .tt-star:nth-child(2) { animation-delay: 0.2s, 1.2s; }
+.tt-star-rating .tt-star:nth-child(3) { animation-delay: 0.3s, 1.3s; }
+.tt-star-rating .tt-star:nth-child(4) { animation-delay: 0.4s, 1.4s; }
+.tt-star-rating .tt-star:nth-child(5) { animation-delay: 0.5s, 1.5s; }
+
+/* Auto-apply to existing hotel/package stars */
+.star-rating span,
+.hotel-stars span,
+.pkg-rating span {
+  display: inline-block;
+  animation: starPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+             starShine 2.5s ease-in-out 0.8s infinite;
+}
+
+.star-rating span:nth-child(1),
+.hotel-stars span:nth-child(1) { animation-delay: 0.05s, 0.8s; }
+.star-rating span:nth-child(2),
+.hotel-stars span:nth-child(2) { animation-delay: 0.15s, 0.9s; }
+.star-rating span:nth-child(3),
+.hotel-stars span:nth-child(3) { animation-delay: 0.25s, 1.0s; }
+.star-rating span:nth-child(4),
+.hotel-stars span:nth-child(4) { animation-delay: 0.35s, 1.1s; }
+.star-rating span:nth-child(5),
+.hotel-stars span:nth-child(5) { animation-delay: 0.45s, 1.2s; }
+
+/* ============================================================
+   81. ANIMATED PROGRESS BARS
+   ============================================================ */
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--progress, 70%); }
+}
+
+@keyframes progressShimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes progressGlow {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.6); }
+}
+
+.tt-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(var(--accent-rgb), 0.1);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tt-progress-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg,
+    var(--accent-color) 0%,
+    #0ea5e9 50%,
+    var(--accent-color) 100%
+  );
+  background-size: 200% 100%;
+  width: 0%;
+  animation: progressFill 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
+             progressShimmer 2s linear 1.5s infinite,
+             progressGlow 2s ease-in-out 1.5s infinite;
+}
+
+/* Stat progress bars (packages, about page) */
+.progress-bar .progress-fill,
+.skill-bar .skill-fill,
+[class*="progress-fill"],
+[class*="fill-bar"] {
+  background: linear-gradient(90deg,
+    var(--accent-color),
+    #0ea5e9 50%,
+    var(--accent-color)
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: progressShimmer 2.5s linear infinite,
+             progressGlow 2s ease-in-out infinite !important;
+  border-radius: 100px !important;
+}
+
+/* ============================================================
+   82. ENHANCED 3D TILT CARD (CSS variables set by JS)
+   ============================================================ */
+
+.tt-tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tt-tilt-card:hover {
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateZ(10px);
+  box-shadow:
+    calc(var(--tilt-y, 0) * -1px) calc(var(--tilt-x, 0) * 1px) 30px rgba(0,0,0,0.3),
+    0 0 20px rgba(var(--accent-rgb), 0.1);
+}
+
+/* ============================================================
+   83. SCROLL-LINKED WAVE PARALLAX (sections)
+   ============================================================ */
+
+@keyframes waveParallaxBg {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tt-wave-bg {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-rgb), 0.03) 0%,
+    rgba(14, 165, 233, 0.03) 50%,
+    rgba(var(--accent-rgb), 0.03) 100%
+  );
+  background-size: 400% 400%;
+  animation: waveParallaxBg 12s ease infinite;
+}
+
+/* Subtle animated grid pattern overlay */
+.tt-grid-overlay {
+  position: relative;
+}
+
+.tt-grid-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 40px; }
+}
+
+/* ============================================================
+   84. SKELETON LOADING (Enhanced with wave)
+   ============================================================ */
+
+@keyframes skeletonWave {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.tt-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent-rgb), 0.04) 25%,
+    rgba(var(--accent-rgb), 0.1) 50%,
+    rgba(var(--accent-rgb), 0.04) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeletonWave 1.5s ease-in-out infinite;
+  border-radius: var(--border-radius-sm);
+}
+
+.tt-skeleton-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.tt-skeleton-img  { height: 200px; margin-bottom: 1rem; }
+.tt-skeleton-title{ height: 20px; width: 70%; margin-bottom: 0.75rem; }
+.tt-skeleton-text { height: 14px; margin-bottom: 0.5rem; }
+.tt-skeleton-text:last-child { width: 55%; }
+
+/* ============================================================
+   85. HERO IMAGE ZOOM ON SCROLL
+   ============================================================ */
+
+.hero {
+  --hero-zoom: 1;
+}
+
+.hero-bg-img {
+  transform: scale(var(--hero-zoom, 1));
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+/* ============================================================
+   86. FLOATING SOCIAL / ACTION BUTTONS
+   ============================================================ */
+
+@keyframes floatIn {
+  0%   { opacity: 0; transform: translateX(60px) scale(0.8); }
+  60%  { transform: translateX(-6px) scale(1.03); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.tt-float-actions {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 7rem;
+  z-index: 9980;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tt-float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+  animation: floatIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  position: relative;
+}
+
+.tt-float-btn:nth-child(1) { animation-delay: 0.1s; }
+.tt-float-btn:nth-child(2) { animation-delay: 0.2s; }
+.tt-float-btn:nth-child(3) { animation-delay: 0.3s; }
+
+.tt-float-btn:hover {
+  transform: scale(1.2) translateX(-4px);
+  background: rgba(var(--accent-rgb), 0.15);
+  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
+  border-color: var(--accent-color);
+}
+
+.tt-float-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Tooltip */
+.tt-float-btn::before {
+  content: attr(data-tip);
+  position: absolute;
+  right: 56px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  font-family: var(--font-primary);
+}
+
+.tt-float-btn:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================================
+   87. NOTIFICATION BELL SHAKE
+   ============================================================ */
+
+@keyframes bellShake {
+  0%,  50%, 100% { transform: rotate(0deg); }
+  5%,  15%       { transform: rotate(14deg); }
+  10%, 20%       { transform: rotate(-14deg); }
+  25%            { transform: rotate(10deg); }
+  30%            { transform: rotate(-8deg); }
+  35%            { transform: rotate(6deg); }
+  40%            { transform: rotate(-4deg); }
+  45%            { transform: rotate(2deg); }
+}
+
+.tt-bell-icon {
+  display: inline-block;
+  animation: bellShake 4s ease-in-out 2s infinite;
+  transform-origin: top center;
+  cursor: pointer;
+}
+
+.tt-bell-icon .tt-bell-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-danger);
+  border-radius: 50%;
+  animation: bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s both;
+}
+
+/* ============================================================
+   88. GRADIENT BORDER ROTATE (Premium Cards)
+   ============================================================ */
+
+@keyframes borderRotate {
+  from { --border-angle: 0deg; }
+  to   { --border-angle: 360deg; }
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.tt-gradient-border {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.tt-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--accent-color) 0%,
+    #0ea5e9 25%,
+    transparent 50%,
+    transparent 75%,
+    var(--accent-color) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderRotate 3s linear infinite;
+  z-index: -1;
+}
+
+/* ============================================================
+   89. TYPEWRITER HEADING (CSS-only version)
+   ============================================================ */
+
+@keyframes typeIn {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { border-right-color: var(--accent-color); }
+  50%       { border-right-color: transparent; }
+}
+
+.tt-typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--accent-color);
+  animation: typeIn 2.5s steps(30, end) 0.5s both,
+             cursorBlink 0.8s step-end infinite;
+  max-width: fit-content;
+}
+
+.tt-typewriter.no-cursor {
+  border-right: none;
+  animation: typeIn 2.5s steps(30, end) 0.5s both;
+}
+
+/* ============================================================
+   90. PRICE TAG BOUNCE (Packages & Booking)
+   ============================================================ */
+
+@keyframes priceReveal {
+  0%   { opacity: 0; transform: scale(0.5) rotate(-5deg); }
+  50%  { transform: scale(1.15) rotate(2deg); }
+  70%  { transform: scale(0.95) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes pricePulse {
+  0%, 100% { text-shadow: 0 0 0 rgba(var(--accent-rgb), 0); }
+  50%       { text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5); }
+}
+
+.pkg-price,
+.price-tag,
+.tt-price,
+.package-price,
+[class*="pkg-price"],
+[class*="price-val"] {
+  display: inline-block;
+  animation: priceReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both,
+             pricePulse 3s ease-in-out 1s infinite;
+}
+
+/* ============================================================
+   91. SCROLL-TO-TOP BUTTON ANIMATION
+   ============================================================ */
+
+@keyframes scrollBtnAppear {
+  from { opacity: 0; transform: translateY(20px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes arrowBounceUp {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+#tt-scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 9970;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.15);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+#tt-scroll-top.visible {
+  animation: scrollBtnAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  opacity: 1;
+  pointer-events: all;
+}
+
+#tt-scroll-top:hover {
+  background: rgba(var(--accent-rgb), 0.3);
+  transform: scale(1.1);
+}
+
+#tt-scroll-top svg {
+  width: 20px;
+  height: 20px;
+  animation: arrowBounceUp 1.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   92. HERO SECTION ANIMATED BACKGROUND ORBS
+   ============================================================ */
+
+@keyframes orbFloat1 {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(30px, -40px) scale(1.1); }
+  66%      { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes orbFloat2 {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(-40px, 30px) scale(1.05); }
+  66%      { transform: translate(20px, -20px) scale(1.1); }
+}
+
+.tt-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.tt-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-color);
+  top: -100px;
+  right: -100px;
+  animation: orbFloat1 12s ease-in-out infinite;
+}
+
+.tt-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: #0ea5e9;
+  bottom: -50px;
+  left: -50px;
+  animation: orbFloat2 15s ease-in-out infinite;
+}
+
+.tt-orb-3 {
+  width: 200px;
+  height: 200px;
+  background: #7c3aed;
+  top: 50%;
+  left: 40%;
+  animation: orbFloat1 18s ease-in-out 3s infinite;
+}
+
+/* ============================================================
+   93. PACKAGE CARD RIBBON (Best Value / Hot Deal)
+   ============================================================ */
+
+@keyframes ribbonShine {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+
+.tt-ribbon {
+  position: absolute;
+  top: 16px;
+  right: -6px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.3rem 1rem 0.3rem 0.75rem;
+  border-radius: 4px 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.tt-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  animation: ribbonShine 2.5s ease-in-out 1s infinite;
+}
+
+.tt-ribbon::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 8px 8px 0;
+  border-color: transparent #991b1b transparent transparent;
+}
+
+.tt-ribbon-accent {
+  background: linear-gradient(135deg, var(--accent-color), #0ea5e9);
+  color: var(--bg-primary);
+}
+
+.tt-ribbon-accent::after {
+  border-color: transparent #0369a1 transparent transparent;
+}
+
+/* ============================================================
+   94. LOADING DOTS (API/Fetch states)
+   ============================================================ */
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%            { transform: scale(1.0); opacity: 1; }
+}
+
+.tt-loading-dots {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tt-loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  animation: dotBounce 1.4s ease-in-out infinite;
+}
+
+.tt-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.tt-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ============================================================
+   95. IMAGE CAROUSEL FADE SLIDE
+   ============================================================ */
+
+@keyframes carouselIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.98); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes carouselOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(-30px) scale(0.98); }
+}
+
+.tt-carousel-slide {
+  animation: carouselIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tt-carousel-slide.leaving {
+  animation: carouselOut 0.4s ease both;
+}
+
+/* Dot indicators */
+.tt-carousel-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.tt-carousel-dots .tt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.3);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+}
+
+.tt-carousel-dots .tt-dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background: var(--accent-color);
+}
+
+/* ============================================================
+   96. TOAST NOTIFICATION VARIANTS
+   ============================================================ */
+
+@keyframes toastSlideLeft {
+  from { opacity: 0; transform: translateX(-80px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.tt-toast-success { border-left: 4px solid var(--color-success) !important; }
+.tt-toast-error   { border-left: 4px solid var(--color-danger) !important; }
+.tt-toast-info    { border-left: 4px solid #0ea5e9 !important; }
+.tt-toast-warning { border-left: 4px solid var(--color-warning) !important; }
+
+/* ============================================================
+   97. HERO TYPING CURSOR ENHANCED
+   ============================================================ */
+
+@keyframes typeCursorBlink {
+  0%, 45%  { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+
+.tt-cursor {
+  animation: typeCursorBlink 1s step-end infinite !important;
+  background: var(--accent-color) !important;
+  border-radius: 1px !important;
+}
+
+/* ============================================================
+   98. COUNTER NUMBER ODOMETER EFFECT
+   ============================================================ */
+
+@keyframes odometerRoll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+.tt-odometer {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  vertical-align: bottom;
+}
+
+.tt-odometer-inner {
+  display: flex;
+  flex-direction: column;
+  animation: odometerRoll 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ============================================================
+   99. MOBILE DRAWER ENHANCED SLIDE
+   ============================================================ */
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(-100%); opacity: 0.5; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+#mobile-drawer.active .drawer-content {
+  animation: drawerSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+/* ============================================================
+   100. PREMIUM REDUCED MOTION — FINAL OVERRIDE
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-whatsapp-float,
+  .tt-orb,
+  .tt-ribbon::before,
+  .tt-star-rating .tt-star,
+  .tt-bell-icon,
+  .tt-gradient-border::before,
+  .tt-typewriter,
+  .tt-progress-bar-fill,
+  .tt-map-pin,
+  .tt-float-btn,
+  .tt-loading-dots span,
+  #tt-scroll-top svg,
+  .tt-wave-bg,
+  .tt-grid-overlay::after,
+  .section-padding + .section-padding::before {
+    animation: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

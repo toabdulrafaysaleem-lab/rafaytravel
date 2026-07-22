@@ -1,0 +1,470 @@
+
+/* ============================================================
+   Travel Trip — Travel ID Card System
+   Booking ke baad traveler ka ID card generate hota hai
+   ============================================================ */
+
+/* ── ID Card Modal Overlay ── */
+#tt-idcard-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 12, 27, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 99995;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+#tt-idcard-overlay.hidden {
+  display: none !important;
+}
+
+/* ── Modal Box ── */
+#tt-idcard-modal {
+  background: #0d1e36;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+  animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  max-height: 95vh;
+  overflow-y: auto;
+}
+
+#tt-idcard-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: rgba(100, 255, 218, 0.5);
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s, transform 0.2s;
+  z-index: 2;
+}
+#tt-idcard-close-btn:hover {
+  color: #64ffda;
+  transform: rotate(90deg);
+}
+
+.tt-modal-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.tt-modal-header h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.3rem;
+}
+.tt-modal-header p {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* ── THE ACTUAL ID CARD ── */
+#tt-idcard-printable {
+  background: linear-gradient(135deg, #0a192f 0%, #0d2847 60%, #091623 100%);
+  border: 2px solid rgba(100, 255, 218, 0.3);
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Outfit', sans-serif;
+  box-shadow: 0 0 40px rgba(100, 255, 218, 0.1), inset 0 0 60px rgba(0,0,0,0.3);
+}
+
+/* Top Gradient Strip */
+.tt-card-topstrip {
+  background: linear-gradient(90deg, #64ffda, #0ea5e9, #0ea5e9, #64ffda);
+  background-size: 300% 100%;
+  height: 5px;
+  animation: stripSlide 4s linear infinite;
+}
+@keyframes stripSlide {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+/* Card Inner Padding */
+.tt-card-inner {
+  padding: 1.4rem 1.6rem 1.6rem;
+  position: relative;
+}
+
+/* Watermark */
+.tt-card-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(100, 255, 218, 0.04);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Card Header Row */
+.tt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.tt-card-brand {
+  display: flex;
+  flex-direction: column;
+}
+.tt-card-brand .brand-logo {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+.tt-card-brand .brand-logo span {
+  color: #64ffda;
+}
+.tt-card-brand .brand-sub {
+  font-size: 0.68rem;
+  color: #64748b;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+.tt-card-type-badge {
+  background: rgba(100, 255, 218, 0.1);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  color: #64ffda;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+}
+
+/* Avatar + Main Info Row */
+.tt-card-main-row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.tt-card-avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #64ffda, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #020c1b;
+  border: 2px solid rgba(100, 255, 218, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+.tt-card-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+}
+
+.tt-card-traveler-info {
+  flex: 1;
+  min-width: 0;
+}
+.tt-card-traveler-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-card-traveler-email {
+  font-size: 0.73rem;
+  color: #64748b;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-card-booking-id {
+  font-size: 0.78rem;
+  color: #64ffda;
+  font-weight: 700;
+  font-family: monospace;
+  background: rgba(100, 255, 218, 0.07);
+  border: 1px solid rgba(100, 255, 218, 0.15);
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Divider */
+.tt-card-divider {
+  border: none;
+  border-top: 1px dashed rgba(100, 255, 218, 0.12);
+  margin: 1rem 0;
+}
+
+/* Details Grid */
+.tt-card-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.tt-card-field {}
+.tt-card-field .field-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #475569;
+  margin-bottom: 2px;
+}
+.tt-card-field .field-value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-card-field .field-value.accent {
+  color: #64ffda;
+}
+.tt-card-field.full-width {
+  grid-column: span 2;
+}
+
+/* Status Bar */
+.tt-card-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(100, 255, 218, 0.04);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+}
+.tt-card-status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tt-card-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+.tt-card-status-dot.pending {
+  background: #0ea5e9;
+}
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  50%       { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+.tt-card-status-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #10b981;
+}
+.tt-card-status-text.pending {
+  color: #0ea5e9;
+}
+.tt-card-price {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #64ffda;
+}
+
+/* Barcode strip */
+.tt-card-barcode {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  align-items: flex-end;
+  height: 28px;
+  margin-bottom: 0.6rem;
+}
+.tt-card-barcode span {
+  display: inline-block;
+  background: rgba(100, 255, 218, 0.35);
+  border-radius: 1px;
+  width: 2px;
+}
+
+/* Bottom Strip */
+.tt-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tt-card-bottom .bottom-text {
+  font-size: 0.62rem;
+  color: #334155;
+  letter-spacing: 0.05em;
+}
+.tt-card-bottom .tt-card-flag {
+  font-size: 1.5rem;
+}
+
+/* Bottom Gradient Strip */
+.tt-card-bottomstrip {
+  background: linear-gradient(90deg, #0ea5e9, #0ea5e9, #64ffda, #0ea5e9);
+  background-size: 300% 100%;
+  height: 4px;
+  animation: stripSlide 4s linear infinite reverse;
+}
+
+/* ── Action Buttons ── */
+.tt-idcard-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.tt-idcard-actions button {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.tt-btn-print {
+  background: linear-gradient(135deg, #64ffda, #0ea5e9);
+  color: #020c1b;
+}
+.tt-btn-print:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(100, 255, 218, 0.4);
+}
+.tt-btn-download {
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.25) !important;
+  color: #64ffda;
+}
+.tt-btn-download:hover {
+  background: rgba(100, 255, 218, 0.15);
+  transform: translateY(-3px);
+}
+.tt-btn-close-card {
+  background: rgba(100, 100, 120, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #94a3b8;
+}
+.tt-btn-close-card:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* ── Print ID button on My Bookings page ── */
+.tt-print-id-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background: linear-gradient(135deg, #64ffda, #0ea5e9);
+  color: #020c1b;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: 'Outfit', sans-serif;
+  margin-top: 0.75rem;
+}
+.tt-print-id-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(100, 255, 218, 0.35);
+}
+
+/* ── PRINT STYLES ── */
+@media print {
+  body > *:not(#tt-idcard-overlay) {
+    display: none !important;
+  }
+
+  #tt-idcard-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: white !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  #tt-idcard-modal {
+    box-shadow: none !important;
+    border: none !important;
+    background: white !important;
+    max-height: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 520px !important;
+    margin: auto !important;
+  }
+
+  #tt-idcard-close-btn,
+  .tt-modal-header,
+  .tt-idcard-actions {
+    display: none !important;
+  }
+
+  #tt-idcard-printable {
+    background: linear-gradient(135deg, #0a192f 0%, #0d2847 60%, #091623 100%) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    border: 2px solid #64ffda !important;
+    border-radius: 16px !important;
+    width: 100% !important;
+    page-break-inside: avoid !important;
+  }
+
+  .tt-card-topstrip,
+  .tt-card-bottomstrip {
+    background: #64ffda !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,75 @@
+/* ============================================================
+   Travel Trip — Community Post Rating — Styles
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo
+   (community-advanced.css ke baad add karna behtar hai):
+   <link rel="stylesheet" href="community-photo-rating.css">
+   ============================================================ */
+
+.tt-rating-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.7rem 0;
+  flex-wrap: wrap;
+}
+
+.tt-rating-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.tt-rating-stars {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.tt-rating-stars .tt-star {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #c4c4c4;
+  -webkit-text-stroke: 1px #94a3b8;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), color 0.15s ease;
+  user-select: none;
+}
+
+.light-theme .tt-rating-stars .tt-star {
+  color: #d8d8d8;
+  -webkit-text-stroke: 1px #94a3b8;
+}
+
+.tt-rating-stars .tt-star:hover {
+  transform: scale(1.2);
+}
+
+.tt-rating-stars .tt-star.active {
+  color: #fbbf24;
+  -webkit-text-stroke: 1px #d97706;
+}
+
+.tt-rating-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ── Rating badge shown on each community post card ── */
+.tt-post-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  color: var(--accent-color, #64ffda);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 0 1.25rem 0.7rem;
+  width: fit-content;
+}
+
+.tt-post-rating-badge .tt-rating-num {
+  color: var(--text-secondary);
+  font-weight: 600;
+}

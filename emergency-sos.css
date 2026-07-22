@@ -1,0 +1,210 @@
+/* ============================================================
+   Travel Trip — Emergency / SOS Quick Help — Styles
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="emergency-sos.css">
+   ============================================================ */
+
+/* ── Navbar link ── */
+.nav-sos-link {
+  /* Matches the default .nav-link color/style — no custom red override */
+}
+
+/* ── Modal overlay ── */
+#sos-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 12, 27, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 999997;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+#sos-overlay.hidden { display: none !important; }
+
+#sos-modal {
+  background: #0d1e36;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 20px;
+  padding: 1.75rem;
+  max-width: 480px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#sos-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: rgba(239, 68, 68, 0.5);
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s, transform 0.2s;
+}
+#sos-close-btn:hover {
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.sos-header {
+  text-align: center;
+  margin-bottom: 1.3rem;
+}
+.sos-header-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.sos-header h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.3rem;
+}
+.sos-header p {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.sos-select-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+#sos-country-select {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #e2f4ff;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+}
+
+.sos-numbers-card {
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.2rem;
+}
+.sos-numbers-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.7rem;
+}
+
+.sos-number-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.sos-number-row:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+.sos-number-row:last-of-type { margin-bottom: 0; }
+
+.sos-number-label {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+.sos-number-value {
+  font-size: 1rem;
+  color: #ef4444;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sos-note {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 0.6rem;
+}
+
+.sos-support-box,
+.sos-embassy-box {
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.sos-support-box h4,
+.sos-embassy-box h4 {
+  font-size: 0.85rem;
+  color: #f8fafc;
+  margin-bottom: 0.3rem;
+}
+.sos-support-box p,
+.sos-embassy-box p {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 0.7rem;
+  line-height: 1.5;
+}
+
+.sos-support-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.sos-btn {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.sos-btn-call {
+  background: linear-gradient(135deg, #64ffda, #0ea5e9);
+  color: #020c1b;
+}
+.sos-btn-wa {
+  background: rgba(37, 211, 102, 0.15);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  color: #25D366;
+}
+.sos-btn:hover { transform: translateY(-2px); }
+
+.sos-embassy-link {
+  display: inline-block;
+  color: #64ffda;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sos-embassy-link:hover { text-decoration: underline; }
+
+.sos-disclaimer {
+  font-size: 0.68rem;
+  color: #64748b;
+  text-align: center;
+  margin-top: 1.2rem;
+  line-height: 1.5;
+}

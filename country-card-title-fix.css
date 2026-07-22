@@ -1,0 +1,26 @@
+/* ============================================================
+   Travel Trip — Country Card Title Color Fix (CORRECTED)
+
+   PURANA BUG: Ye file naam ka color hamesha "#ffffff" (white)
+   force kar rahi thi — chahe light-theme ho ya dark-theme.
+   Light-theme mein card ka background bhi white/halka hota hai,
+   isliye white text white background ke upar INVISIBLE ho jata
+   tha (naam ghost ki tarah gayab lagta tha, sirf flag/code
+   dikhta tha).
+
+   FIX: Ab color theme-aware hai (var(--text-primary)) — jo
+   dark-theme mein automatically halka/white aur light-theme
+   mein dark hota hai, style.css ke original design ke mutabiq.
+
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="country-card-title-fix.css">
+   ============================================================ */
+
+.country-title-row h3 {
+  color: var(--text-primary) !important;
+}
+
+/* Hover pe accent color highlight ke liye dikhta rahega */
+.country-card:hover .country-title-row h3 {
+  color: var(--accent-color) !important;
+}

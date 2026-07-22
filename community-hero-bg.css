@@ -1,0 +1,57 @@
+/* ============================================================
+   Travel Trip — Community Page Hero Background Image
+   Community page ("🌍 Traveler Community") ke hero section mein
+   background image add karti hai — baaki hero sections
+   (destinations-hero, blogs-hero, about-hero) jaisa hi style.
+
+   INDEX.HTML mein </head> se pehle, baaki CSS files ke saath
+   (style.css ke baad) add karo:
+   <link rel="stylesheet" href="community-hero-bg.css">
+   ============================================================ */
+
+.community-hero {
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  border-bottom: 1px solid var(--border-color);
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+/* Dark gradient overlay — taake white text hamesha readable rahe */
+.community-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 100%);
+  z-index: 0;
+}
+
+.community-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.community-hero .page-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.community-hero .page-desc {
+  color: rgba(255,255,255,0.88) !important;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+}
+
+/* Mobile — background-attachment: fixed causes jank on iOS, so switch to scroll */
+@media (max-width: 768px) {
+  .community-hero {
+    background-attachment: scroll;
+    padding: 4rem 0;
+  }
+}

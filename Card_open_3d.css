@@ -1,0 +1,515 @@
+/* ============================================================
+   Travel Trip — Card_open_3d.css  (FIXED v2)
+   - Page transitions: smooth slide-fade (no broken 3D flip)
+   - Cards: beautiful hover tilt + lift (no animation on click)
+   - Modals: clean scale-up
+   - Scroll reveal: subtle + elegant
+   ============================================================ */
+
+/* ============================================================
+   KEYFRAMES
+============================================================ */
+
+/* Page enter — gentle slide up + fade */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.002);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Page exit — fade out down (very quick) */
+@keyframes pageExit {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+/* Modal open — scale up from center */
+@keyframes modalOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(12px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Scroll reveal — slide up gently */
+@keyframes scrollReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Grid item reveal with slight 3D tilt (CSS only, no JS needed) */
+@keyframes gridReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) rotateX(10deg) translateY(22px) scale(0.97);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(-1deg) translateY(-2px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0) translateY(0) scale(1);
+  }
+}
+
+/* Hero content reveal */
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stat number flip — stays subtle */
+@keyframes statNumberFlip {
+  0% {
+    opacity: 0;
+    transform: perspective(400px) rotateX(-50deg) translateY(-10px);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(400px) rotateX(4deg) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(400px) rotateX(0) translateY(0);
+  }
+}
+
+@keyframes statLabelSlideUp {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes statNumberGlow {
+  0%,100% { text-shadow: 0 0 0 rgba(100,255,218,0); }
+  50%     { text-shadow: 0 0 14px rgba(100,255,218,0.45), 0 0 28px rgba(100,255,218,0.15); }
+}
+
+@keyframes statCardBorderGlow {
+  0%,100% { box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 0 0 1px rgba(100,255,218,0); }
+  50%     { box-shadow: 0 8px 28px rgba(0,0,0,0.22), 0 0 0 1px rgba(100,255,218,0.3), 0 0 18px rgba(100,255,218,0.08); }
+}
+
+@keyframes statItemEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmerSlide {
+  0%   { background-position: -250% center; }
+  100% { background-position: 250% center; }
+}
+
+@keyframes locationPinBounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  30%     { transform: translateY(-6px) scale(1.15); }
+  60%     { transform: translateY(-2px) scale(1.05); }
+}
+
+@keyframes pinRipple {
+  0%   { transform: translateX(-50%) scale(0.4); opacity: 0.6; }
+  100% { transform: translateX(-50%) scale(2.8); opacity: 0; }
+}
+
+/* ============================================================
+   PAGE VIEWS — smooth enter/exit (NO broken 3D flip)
+============================================================ */
+
+.page-view {
+  animation: pageEnter 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+  will-change: transform, opacity;
+}
+
+.page-view.exiting {
+  animation: pageExit 0.25s ease both !important;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MODAL — clean scale-up
+============================================================ */
+
+.modal-card {
+  animation: modalOpen 0.42s cubic-bezier(0.34, 1.25, 0.64, 1) both !important;
+  transform-origin: center center;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+
+.tt-section-3d-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: none;
+}
+
+.tt-section-3d-reveal.tt-revealed {
+  animation: scrollReveal 0.55s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* ============================================================
+   CARDS — Premium hover (smooth tilt + lift)
+   IMPORTANT: No animation keyframe on hover — only transitions.
+   This prevents the "kharab" / broken jump on click.
+============================================================ */
+
+.country-card,
+.package-card,
+.blog-card,
+.hotel-card-item,
+.stat-card,
+.user-booking-card,
+.tt-stack-card {
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.38s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+  /* Do NOT set transform-style: preserve-3d here — causes child issues */
+}
+
+/* Hover: smooth lift — NO animation keyframe, just transition */
+.country-card:hover,
+.package-card:hover,
+.blog-card:hover {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(100, 255, 218, 0.18),
+    0 8px 20px rgba(100, 255, 218, 0.06);
+}
+
+/* Image zoom on parent hover */
+.country-card:hover img,
+.package-card:hover img,
+.blog-card:hover img {
+  transform: scale(1.06);
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Stat cards */
+.stat-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(100, 255, 218, 0.2);
+}
+
+/* Booking cards */
+.user-booking-card:hover {
+  transform: translateY(-4px) translateX(4px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(100, 255, 218, 0.18);
+}
+
+/* ============================================================
+   CARD ACTIVE STATE — prevent transform on click
+   This is the KEY fix: when a card is clicked/active,
+   we reset transform immediately so nothing "jumps"
+============================================================ */
+
+.country-card:active,
+.package-card:active,
+.blog-card:active {
+  transform: translateY(-2px) scale(1.01);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* ============================================================
+   GRID REVEALS
+============================================================ */
+
+.tt-grid-card-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.tt-grid-card-reveal.tt-revealed {
+  animation: gridReveal 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* Stagger on grid children */
+.countries-grid .country-card:nth-child(1)   { animation-delay: 0.04s; }
+.countries-grid .country-card:nth-child(2)   { animation-delay: 0.09s; }
+.countries-grid .country-card:nth-child(3)   { animation-delay: 0.14s; }
+.countries-grid .country-card:nth-child(4)   { animation-delay: 0.19s; }
+.countries-grid .country-card:nth-child(5)   { animation-delay: 0.24s; }
+.countries-grid .country-card:nth-child(6)   { animation-delay: 0.29s; }
+.countries-grid .country-card:nth-child(n+7) { animation-delay: 0.34s; }
+
+.packages-grid .package-card:nth-child(1) { animation-delay: 0.04s; }
+.packages-grid .package-card:nth-child(2) { animation-delay: 0.12s; }
+.packages-grid .package-card:nth-child(3) { animation-delay: 0.20s; }
+.packages-grid .package-card:nth-child(4) { animation-delay: 0.28s; }
+
+.blogs-grid .blog-card:nth-child(1) { animation-delay: 0.04s; }
+.blogs-grid .blog-card:nth-child(2) { animation-delay: 0.12s; }
+.blogs-grid .blog-card:nth-child(3) { animation-delay: 0.20s; }
+.blogs-grid .blog-card:nth-child(4) { animation-delay: 0.28s; }
+.blogs-grid .blog-card:nth-child(5) { animation-delay: 0.36s; }
+.blogs-grid .blog-card:nth-child(6) { animation-delay: 0.44s; }
+
+/* ============================================================
+   HERO — smooth reveal
+============================================================ */
+
+.hero-content {
+  animation: heroReveal 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.15s both;
+}
+
+.hero-title {
+  animation: heroReveal 0.65s cubic-bezier(0.25, 1, 0.5, 1) 0.28s both;
+}
+
+.hero-subtitle {
+  animation: heroReveal 0.65s cubic-bezier(0.25, 1, 0.5, 1) 0.4s both;
+}
+
+.hero-actions {
+  animation: heroReveal 0.65s cubic-bezier(0.25, 1, 0.5, 1) 0.52s both;
+}
+
+/* ============================================================
+   SECTION HEADERS
+============================================================ */
+
+.section-header {
+  animation: heroReveal 0.55s cubic-bezier(0.25, 1, 0.5, 1) 0.05s both;
+}
+
+/* ============================================================
+   BOOKING MODAL STEPS
+============================================================ */
+
+.booking-step.active {
+  animation: modalOpen 0.38s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+/* ============================================================
+   ADMIN TABS
+============================================================ */
+
+.admin-tab-pane.active {
+  animation: pageEnter 0.35s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* ============================================================
+   COUNTRY DETAIL PAGE — featured card
+============================================================ */
+
+.germany-card {
+  transition:
+    transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.germany-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(100, 255, 218,0.22);
+}
+.germany-card:active {
+  transform: translateY(-2px) scale(1.005);
+  transition: transform 0.1s ease;
+}
+
+/* ============================================================
+   HEADER — scrolled depth (subtle only)
+============================================================ */
+
+#main-header.scrolled-3d {
+  /* Remove the rotating transform — it breaks layout */
+  /* Only use box-shadow depth illusion */
+  box-shadow: 0 4px 32px rgba(0,0,0,0.35);
+  transition: box-shadow 0.3s ease;
+}
+
+/* ============================================================
+   STATS SECTION
+============================================================ */
+
+.stats-grid .stat-item {
+  position: relative;
+  border-radius: 16px;
+  animation:
+    statItemEntrance 0.55s cubic-bezier(0.25, 1, 0.5, 1) both,
+    statCardBorderGlow 3.5s ease-in-out 1.5s infinite;
+}
+
+.stats-grid .stat-item:nth-child(1) { animation-delay: 0.04s, 1.5s; }
+.stats-grid .stat-item:nth-child(2) { animation-delay: 0.14s, 1.7s; }
+.stats-grid .stat-item:nth-child(3) { animation-delay: 0.24s, 1.9s; }
+.stats-grid .stat-item:nth-child(4) { animation-delay: 0.34s, 2.1s; }
+
+.stats-grid .stat-item .stat-number {
+  display: inline-block;
+  animation:
+    statNumberFlip 0.6s cubic-bezier(0.25, 1, 0.5, 1) both,
+    statNumberGlow 3s ease-in-out 2s infinite;
+}
+
+.stats-grid .stat-item:nth-child(1) .stat-number { animation-delay: 0.12s, 2.0s; }
+.stats-grid .stat-item:nth-child(2) .stat-number { animation-delay: 0.22s, 2.2s; }
+.stats-grid .stat-item:nth-child(3) .stat-number { animation-delay: 0.32s, 2.4s; }
+.stats-grid .stat-item:nth-child(4) .stat-number { animation-delay: 0.42s, 2.6s; }
+
+.stats-grid .stat-item .stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  animation: statLabelSlideUp 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.stats-grid .stat-item:nth-child(1) .stat-label { animation-delay: 0.22s; }
+.stats-grid .stat-item:nth-child(2) .stat-label { animation-delay: 0.32s; }
+.stats-grid .stat-item:nth-child(3) .stat-label { animation-delay: 0.42s; }
+.stats-grid .stat-item:nth-child(4) .stat-label { animation-delay: 0.52s; }
+
+/* Rating shimmer */
+.stats-grid .stat-item:nth-child(4) .stat-number {
+  background: linear-gradient(
+    90deg,
+    var(--accent, #64ffda) 0%,
+    #ffffff 35%,
+    var(--accent, #64ffda) 55%,
+    #a8f0e0 100%
+  );
+  background-size: 280% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    statNumberFlip 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.42s both,
+    shimmerSlide 2.8s linear 2s infinite;
+}
+
+.stats-grid .stat-item:nth-child(4) .stat-label::before {
+  content: "📍";
+  font-size: 0.9em;
+  display: inline-block;
+  animation: locationPinBounce 2.5s ease-in-out 2s infinite;
+  transform-origin: bottom center;
+  -webkit-text-fill-color: initial;
+}
+
+.stats-grid .stat-item:nth-child(4)::after {
+  content: '';
+  position: absolute;
+  bottom: 8px; left: 50%;
+  width: 16px; height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(100,255,218,0.5) 0%, transparent 70%);
+  animation: pinRipple 2.5s ease-out 2.2s infinite;
+  pointer-events: none;
+}
+
+/* Stat hover */
+.stats-grid .stat-item:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  box-shadow: -6px 14px 32px rgba(0,0,0,0.28), 0 0 0 1px rgba(100,255,218,0.25) !important;
+  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease;
+}
+
+/* Light theme adjustments */
+.light-theme .stats-grid .stat-item:nth-child(4) .stat-number {
+  background: linear-gradient(90deg, #0d9488 0%, #1e293b 35%, #0d9488 55%, #14b8a6 100%);
+  background-size: 280% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-view,
+  .page-view.exiting,
+  .tt-section-3d-reveal.tt-revealed,
+  .tt-grid-card-reveal.tt-revealed,
+  .modal-card,
+  .booking-step.active,
+  .admin-tab-pane.active,
+  .hero-content,
+  .hero-title,
+  .hero-subtitle,
+  .hero-actions,
+  .section-header,
+  .stats-grid .stat-item,
+  .stats-grid .stat-item .stat-number,
+  .stats-grid .stat-item .stat-label {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .stats-grid .stat-item:nth-child(4) .stat-number {
+    background: none !important;
+    -webkit-text-fill-color: inherit !important;
+    color: var(--accent, #64ffda) !important;
+  }
+}
+
+/* ============================================================
+   MOBILE — Disable hover transforms on touch (prevents sticky)
+============================================================ */
+
+@media (max-width: 768px) {
+  .country-card:hover,
+  .package-card:hover,
+  .blog-card:hover,
+  .germany-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .country-card:active,
+  .package-card:active,
+  .blog-card:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+  .page-view {
+    animation-duration: 0.35s;
+  }
+}

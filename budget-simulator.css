@@ -1,0 +1,192 @@
+/* ============================================================
+   Travel Trip — Budget Breakdown Simulator — Styles
+   ============================================================ */
+
+.tt-budget-card {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg-glass, rgba(23, 42, 69, 0.75));
+  border: 1px solid var(--border-color, rgba(100, 255, 218, 0.1));
+  border-radius: var(--border-radius-md, 16px);
+}
+
+.tt-budget-helper {
+  font-size: 0.82rem;
+  color: var(--text-muted, #64748b);
+  margin: 0.4rem 0 1.2rem;
+  line-height: 1.5;
+}
+
+.tt-budget-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.tt-budget-currency {
+  font-weight: 800;
+  color: #64ffda;
+  font-size: 1rem;
+}
+
+#tt-budget-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #64ffda, #0ea5e9, #0ea5e9);
+  outline: none;
+}
+#tt-budget-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #64ffda;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(100,255,218,0.5);
+  transition: transform 0.2s ease;
+}
+#tt-budget-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+#tt-budget-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #64ffda;
+  cursor: pointer;
+}
+
+#tt-budget-amount {
+  min-width: 90px;
+  text-align: right;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #f8fafc;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+
+.tt-budget-main {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.tt-budget-chart-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+#tt-budget-canvas {
+  display: block;
+}
+
+.tt-budget-chart-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#tt-budget-center-amount {
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+.tt-budget-center-label {
+  font-size: 0.65rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tt-budget-legend {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tt-budget-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.tt-budget-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tt-budget-legend-label {
+  color: var(--text-secondary, #94a3b8);
+  flex: 1;
+}
+
+.tt-budget-legend-value {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.tt-budget-fit-row {
+  border-top: 1px dashed rgba(100, 255, 218, 0.15);
+  padding-top: 1rem;
+}
+
+.tt-budget-fit-title {
+  font-size: 0.8rem;
+  color: #64ffda;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.tt-budget-no-fit {
+  font-size: 0.82rem;
+  color: #0ea5e9;
+}
+
+.tt-budget-fit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tt-budget-fit-chip {
+  background: rgba(100, 255, 218, 0.07);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  color: #cbd5e1;
+  padding: 0.45rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tt-budget-fit-chip strong {
+  color: #64ffda;
+}
+.tt-budget-fit-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(100, 255, 218, 0.15);
+  box-shadow: 0 6px 18px rgba(100, 255, 218, 0.2);
+}
+
+@media (max-width: 480px) {
+  .tt-budget-main { flex-direction: column; }
+}

@@ -1,0 +1,896 @@
+/* ============================================================
+   Travel Trip — New Animations Pack
+   12 Nai Animations — existing files ke upar add karo
+   
+   index.html mein Card_open_3d.css ke BAAD add karo:
+   <link rel="stylesheet" href="new_animations.css">
+   ============================================================ */
+
+
+/* ============================================================
+   1. LIQUID / MORPHING BUTTON EFFECT
+   Buttons hover pe shape liquid ki tarah wave karti hai
+   ============================================================ */
+
+@keyframes liquidMorph {
+  0%   { border-radius: 12px; }
+  25%  { border-radius: 18px 8px 18px 8px; }
+  50%  { border-radius: 8px 20px 8px 20px; }
+  75%  { border-radius: 20px 10px 16px 10px; }
+  100% { border-radius: 12px; }
+}
+
+@keyframes liquidShine {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.btn-primary,
+.btn-secondary,
+.btn,
+[class*="btn-"] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    border-radius 0.4s ease;
+}
+
+.btn-primary:hover,
+.btn:hover,
+[class*="btn-"]:hover {
+  animation: liquidMorph 0.8s ease-in-out infinite;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 10px 30px rgba(100, 255, 218, 0.25),
+    0 0 0 1px rgba(100, 255, 218, 0.3);
+}
+
+/* Liquid shine sweep inside button */
+.btn-primary::after,
+[class*="btn-"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  background-position: -200% center;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::after,
+[class*="btn-"]:hover::after {
+  opacity: 1;
+  animation: liquidShine 0.7s ease forwards;
+}
+
+/* Light theme */
+.light-theme .btn-primary:hover {
+  box-shadow:
+    0 10px 30px rgba(13, 148, 136, 0.2),
+    0 0 0 1px rgba(13, 148, 136, 0.3);
+}
+
+
+/* ============================================================
+   2. GLASSMORPHISM MOUSE-TRACK SHIMMER (Cards)
+   Mouse card pe move kare toh glass shine aata hai
+   JS file mein JS code bhi diya gaya hai — dekhein new_animations.js
+   ============================================================ */
+
+.country-card,
+.package-card,
+.blog-card,
+.hotel-card-item,
+.stat-card,
+.detail-info-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+/* Radial glow follows cursor inside card */
+.country-card::after,
+.package-card::after,
+.blog-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 180px at var(--mouse-x) var(--mouse-y),
+    rgba(100, 255, 218, 0.07) 0%,
+    transparent 65%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.country-card:hover::after,
+.package-card:hover::after,
+.blog-card:hover::after {
+  opacity: 1;
+}
+
+.light-theme .country-card::after,
+.light-theme .package-card::after,
+.light-theme .blog-card::after {
+  background: radial-gradient(
+    circle 180px at var(--mouse-x) var(--mouse-y),
+    rgba(13, 148, 136, 0.07) 0%,
+    transparent 65%
+  );
+}
+
+
+/* ============================================================
+   3. TEXT SCRAMBLE / GLITCH EFFECT
+   Headings pe glitch animation — JS se trigger hoga
+   ============================================================ */
+
+@keyframes glitchClip1 {
+  0%   { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+  20%  { clip-path: inset(30% 0 60% 0); transform: translate(3px, 0); }
+  40%  { clip-path: inset(60% 0 20% 0); transform: translate(-3px, 0); }
+  60%  { clip-path: inset(10% 0 80% 0); transform: translate(3px, 0); }
+  80%  { clip-path: inset(50% 0 40% 0); transform: translate(-3px, 0); }
+  100% { clip-path: inset(0 0 95% 0); transform: translate(0, 0); }
+}
+
+@keyframes glitchClip2 {
+  0%   { clip-path: inset(80% 0 0 0); transform: translate(3px, 0); }
+  20%  { clip-path: inset(40% 0 50% 0); transform: translate(-3px, 0); }
+  40%  { clip-path: inset(70% 0 10% 0); transform: translate(3px, 0); }
+  60%  { clip-path: inset(20% 0 70% 0); transform: translate(-3px, 0); }
+  80%  { clip-path: inset(55% 0 30% 0); transform: translate(3px, 0); }
+  100% { clip-path: inset(80% 0 0 0); transform: translate(0, 0); }
+}
+
+@keyframes glitchMain {
+  0%, 90%, 100% { transform: translate(0); color: inherit; }
+  92%  { transform: translate(-2px, 1px); filter: hue-rotate(90deg); }
+  94%  { transform: translate(2px, -1px); }
+  96%  { transform: translate(-1px, 2px); filter: hue-rotate(-90deg); }
+  98%  { transform: translate(1px, -1px); }
+}
+
+/* Apply to hero title — subtle glitch every ~8s */
+.hero-title.tt-glitch-active,
+.tt-glitch {
+  position: relative;
+  animation: glitchMain 8s steps(1) infinite;
+}
+
+.tt-glitch::before,
+.tt-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tt-glitch::before {
+  color: #64ffda;
+  animation: glitchClip1 8s steps(1) infinite;
+  animation-delay: 0.05s;
+  opacity: 0.7;
+}
+
+.tt-glitch::after {
+  color: #64ffda;
+  animation: glitchClip2 8s steps(1) infinite;
+  animation-delay: 0.1s;
+  opacity: 0.7;
+}
+
+
+/* ============================================================
+   4. SKELETON SCREEN LOADING
+   Cards load hone se pehle shimmer skeleton
+   JS se .tt-skeleton class add/remove karo
+   ============================================================ */
+
+@keyframes skeletonShimmer {
+  0%   { background-position: -500px 0; }
+  100% { background-position: 500px 0; }
+}
+
+.tt-skeleton-wrapper {
+  pointer-events: none;
+}
+
+.tt-skeleton-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-secondary, #1e293b);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  height: 320px;
+  position: relative;
+}
+
+.tt-skeleton-img {
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 1000px 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+}
+
+.tt-skeleton-line {
+  height: 14px;
+  border-radius: 8px;
+  margin: 12px 16px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 1000px 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+}
+
+.tt-skeleton-line.short { width: 60%; }
+.tt-skeleton-line.medium { width: 80%; }
+.tt-skeleton-line.full { width: calc(100% - 32px); }
+.tt-skeleton-line:nth-child(2) { animation-delay: 0.1s; }
+.tt-skeleton-line:nth-child(3) { animation-delay: 0.2s; }
+
+/* Light theme skeleton */
+.light-theme .tt-skeleton-img,
+.light-theme .tt-skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.04) 25%,
+    rgba(0,0,0,0.10) 50%,
+    rgba(0,0,0,0.04) 75%
+  );
+  background-size: 1000px 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+}
+
+
+/* ============================================================
+   5. TOAST NOTIFICATION (Enhanced — progress bar wali)
+   JS se trigger hoga — new_animations.js dekhein
+   ============================================================ */
+
+@keyframes toastSlideIn {
+  0%   { transform: translateX(120px) scale(0.88); opacity: 0; }
+  70%  { transform: translateX(-8px) scale(1.02); opacity: 1; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes toastSlideOut {
+  0%   { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(120px) scale(0.88); opacity: 0; }
+}
+
+@keyframes toastProgress {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+.tt-toast-pro {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 100000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 380px;
+  padding: 14px 18px 10px;
+  border-radius: 14px;
+  background: var(--bg-secondary, #1e293b);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(100,255,218,0.1);
+  animation: toastSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  overflow: hidden;
+}
+
+.tt-toast-pro.tt-toast-exit {
+  animation: toastSlideOut 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.tt-toast-pro .tt-toast-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tt-toast-pro .tt-toast-body {
+  flex: 1;
+}
+
+.tt-toast-pro .tt-toast-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.tt-toast-pro .tt-toast-msg {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.tt-toast-pro .tt-toast-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer !important;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.tt-toast-pro .tt-toast-close:hover { opacity: 1; }
+
+/* Progress bar at bottom */
+.tt-toast-pro .tt-toast-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent-color, #64ffda);
+  border-radius: 0 2px 2px 0;
+  animation: toastProgress var(--toast-dur, 4s) linear forwards;
+}
+
+/* Toast types */
+.tt-toast-pro.tt-toast-success { border-color: rgba(52, 211, 153, 0.3); }
+.tt-toast-pro.tt-toast-success .tt-toast-bar { background: #34d399; }
+.tt-toast-pro.tt-toast-error   { border-color: rgba(248, 113, 113, 0.3); }
+.tt-toast-pro.tt-toast-error   .tt-toast-bar { background: #64ffda; }
+.tt-toast-pro.tt-toast-info    { border-color: rgba(14, 165, 233, 0.3); }
+.tt-toast-pro.tt-toast-info    .tt-toast-bar { background: #0ea5e9; }
+.tt-toast-pro.tt-toast-warning { border-color: rgba(251, 191, 36, 0.3); }
+.tt-toast-pro.tt-toast-warning .tt-toast-bar { background: #0ea5e9; }
+
+/* Light theme toast */
+.light-theme .tt-toast-pro {
+  background: #ffffff;
+  border-color: rgba(13, 148, 136, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(13,148,136,0.1);
+}
+
+
+/* ============================================================
+   6. INFINITE MARQUEE / TICKER
+   .tt-marquee-track ke andar items continuously scroll karein
+   ============================================================ */
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.tt-marquee {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.tt-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  gap: 0;
+}
+
+/* Hover pe slow ho jaye */
+.tt-marquee:hover .tt-marquee-track {
+  animation-play-state: paused;
+}
+
+.tt-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.tt-marquee-item:hover { color: var(--accent-color); }
+
+.tt-marquee-item .tt-marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.tt-marquee-item .tt-marquee-flag {
+  font-size: 1.2rem;
+}
+
+/* Reverse direction variant */
+.tt-marquee.reverse .tt-marquee-track {
+  animation-direction: reverse;
+}
+
+/* Light theme */
+.light-theme .tt-marquee-item { color: var(--text-secondary); }
+
+
+/* ============================================================
+   7. DARK / LIGHT THEME TOGGLE ANIMATION
+   Sun → Moon smooth spin + scale + color wave
+   ============================================================ */
+
+@keyframes sunMoonSpin {
+  0%   { transform: rotate(0deg) scale(0.6); opacity: 0; }
+  60%  { transform: rotate(200deg) scale(1.15); opacity: 1; }
+  100% { transform: rotate(180deg) scale(1); opacity: 1; }
+}
+
+@keyframes themeWave {
+  0%   { clip-path: circle(0% at var(--wave-x, 50%) var(--wave-y, 50%)); }
+  100% { clip-path: circle(150% at var(--wave-x, 50%) var(--wave-y, 50%)); }
+}
+
+/* Toggle button icon animation */
+#tt-theme-toggle .tt-theme-icon,
+.theme-toggle .tt-theme-icon,
+[id*="theme"] .tt-theme-icon {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#tt-theme-toggle:active .tt-theme-icon,
+.theme-toggle:active .tt-theme-icon {
+  animation: sunMoonSpin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Theme wave overlay — inject kiya jayega JS se */
+#tt-theme-wave {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  background: var(--bg-primary);
+}
+
+#tt-theme-wave.tt-wave-animate {
+  animation: themeWave 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Toggle switch pill style (optional enhancement) */
+.tt-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer !important;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.3s, border-color 0.3s, transform 0.2s ease;
+  user-select: none;
+}
+
+.tt-theme-switch:hover {
+  background: rgba(100, 255, 218, 0.08);
+  border-color: rgba(100, 255, 218, 0.2);
+  transform: scale(1.04);
+}
+
+.tt-theme-switch .sun { color: #0ea5e9; font-size: 1.05rem; }
+.tt-theme-switch .moon { color: #818cf8; font-size: 1.05rem; }
+
+
+/* ============================================================
+   8. PARALLAX TILT — Hero Image + Cards
+   Mouse move pe depth tilt — JS se --rx, --ry set hoga
+   ============================================================ */
+
+.tt-tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.12s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tt-tilt:not(:hover) {
+  --rx: 0deg;
+  --ry: 0deg;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Inner elements float above */
+.tt-tilt .tt-tilt-inner {
+  transform: translateZ(25px);
+  transition: transform 0.12s ease-out;
+}
+
+.tt-tilt:not(:hover) .tt-tilt-inner {
+  transform: translateZ(0px);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Shine follow on tilt */
+.tt-tilt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(100, 255, 218, 0.06) 0%,
+    transparent 70%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tt-tilt:hover::before { opacity: 1; }
+
+
+/* ============================================================
+   9. SCROLL-DRIVEN COUNTER (Stats)
+   Numbers count up karte hain jab visible hoon
+   JS: new_animations.js mein already handle ho raha hai
+   ============================================================ */
+
+.tt-count-up {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  will-change: contents;
+}
+
+@keyframes countPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.18); color: var(--accent-color); }
+  100% { transform: scale(1); }
+}
+
+.tt-count-up.tt-count-done {
+  animation: countPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+
+/* ============================================================
+   10. SVG TRAVEL ROUTE PATH DRAW
+   Map pe animated dashed route trace hoti hai
+   .tt-route-path class wale SVG path pe apply hoga
+   ============================================================ */
+
+@keyframes routeDraw {
+  from { stroke-dashoffset: var(--path-len, 1000); }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes planeAlongRoute {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+.tt-route-svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(100, 255, 218, 0.4));
+}
+
+.tt-route-path {
+  fill: none;
+  stroke: var(--accent-color, #64ffda);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--path-len, 1000);
+  stroke-dashoffset: var(--path-len, 1000);
+  opacity: 0.75;
+}
+
+.tt-route-path.tt-draw-active {
+  animation: routeDraw 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Dashed secondary route */
+.tt-route-path.dashed {
+  stroke-dasharray: 8 6;
+  opacity: 0.4;
+}
+
+/* Animated plane icon along path */
+.tt-route-plane {
+  offset-path: path(var(--route-d, 'M 0 0'));
+  offset-rotate: auto;
+  font-size: 1.1rem;
+  position: absolute;
+  pointer-events: none;
+}
+
+.tt-route-plane.tt-draw-active {
+  animation: planeAlongRoute 2.5s linear forwards;
+  animation-delay: 0.3s;
+}
+
+/* Destination dot markers */
+.tt-route-dot {
+  r: 5;
+  fill: var(--accent-color, #64ffda);
+  opacity: 0;
+  transition: opacity 0.3s ease, r 0.3s ease;
+}
+
+.tt-route-path.tt-draw-active ~ .tt-route-dot,
+.tt-route-dot.tt-dot-visible {
+  opacity: 1;
+}
+
+/* Pulse ring on dot */
+@keyframes dotPulse {
+  0%   { r: 5; opacity: 0.8; }
+  100% { r: 14; opacity: 0; }
+}
+
+.tt-route-dot-ring {
+  fill: none;
+  stroke: var(--accent-color, #64ffda);
+  stroke-width: 1.5;
+  r: 5;
+  opacity: 0;
+}
+
+.tt-route-dot-ring.tt-dot-visible {
+  opacity: 1;
+  animation: dotPulse 1.5s ease-out infinite;
+}
+
+
+/* ============================================================
+   11. CONFETTI BURST (Enhanced — booking success pe)
+   Already app.js mein basic confetti hai
+   Yeh enhanced version hai — star + ribbon shapes bhi
+   ============================================================ */
+
+@keyframes confettiFly {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform:
+      translate(var(--sx, 80px), var(--sy, -120px))
+      rotate(var(--rot, 360deg))
+      scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes burstRing {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
+}
+
+@keyframes confettiRibbon {
+  0%   { transform: translate(0, 0) rotateX(0deg) rotateZ(0deg); opacity: 1; }
+  100% {
+    transform:
+      translate(var(--rx, 60px), var(--ry, -100px))
+      rotateX(720deg)
+      rotateZ(var(--rz, 180deg));
+    opacity: 0;
+  }
+}
+
+/* Confetti piece — enhanced */
+.tt-confetti-piece {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99997;
+  animation: confettiFly var(--dur, 1.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Star-shaped confetti */
+.tt-confetti-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99997;
+  font-size: var(--size, 1rem);
+  animation: confettiFly var(--dur, 1.4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  will-change: transform, opacity;
+}
+
+/* Ribbon confetti */
+.tt-confetti-ribbon {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99997;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  animation: confettiRibbon var(--dur, 1.3s) ease-out forwards;
+}
+
+/* Burst ring */
+.tt-burst-ring {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-color, #64ffda);
+  pointer-events: none;
+  z-index: 99996;
+  animation: burstRing 0.8s ease-out forwards;
+}
+
+/* Secondary burst ring (delayed) */
+.tt-burst-ring-2 {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #0ea5e9;
+  pointer-events: none;
+  z-index: 99996;
+  animation: burstRing 0.8s ease-out 0.15s forwards;
+}
+
+
+/* ============================================================
+   12. MARQUEE SECTION — Country/Partner strip
+   index.html mein add karo:
+   <section class="tt-marquee-section"> ... </section>
+   ============================================================ */
+
+.tt-marquee-section {
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-secondary, #0f1b2e);
+  overflow: hidden;
+}
+
+.tt-marquee-section .tt-marquee-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+/* Light theme */
+.light-theme .tt-marquee-section {
+  background: var(--bg-secondary, #f0fdf4);
+  border-top-color: rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+
+/* ============================================================
+   BONUS: CURSOR TRAIL SPARKLES
+   Mouse move pe glitter trail — JS se inject hoga
+   ============================================================ */
+
+@keyframes sparkleTrail {
+  0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg);   opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(180deg); opacity: 0; }
+}
+
+.tt-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99994;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: sparkleTrail 0.6s ease-out forwards;
+}
+
+/* Star sparkle variant */
+.tt-sparkle.star {
+  width: auto;
+  height: auto;
+  font-size: 12px;
+  background: none;
+  border-radius: 0;
+}
+
+
+/* ============================================================
+   MOBILE OPTIMIZATIONS
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .tt-tilt {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+    transition: none;
+  }
+
+  .tt-marquee-track {
+    animation-duration: 20s;
+  }
+
+  .tt-toast-pro {
+    bottom: 16px;
+    right: 12px;
+    left: 12px;
+    min-width: unset;
+    max-width: unset;
+  }
+
+  .tt-skeleton-card { height: 260px; }
+
+  .tt-glitch::before,
+  .tt-glitch::after { display: none; }
+
+  .btn-primary:hover,
+  [class*="btn-"]:hover {
+    animation: none;
+  }
+}
+
+
+/* ============================================================
+   REDUCED MOTION — Always respect
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-toast-pro,
+  .tt-toast-pro.tt-toast-exit,
+  .tt-marquee-track,
+  .tt-route-path.tt-draw-active,
+  .tt-sparkle,
+  .tt-confetti-piece,
+  .tt-confetti-star,
+  .tt-confetti-ribbon,
+  .tt-burst-ring,
+  .tt-burst-ring-2,
+  .tt-glitch,
+  .tt-glitch::before,
+  .tt-glitch::after,
+  .tt-count-up.tt-count-done,
+  .tt-theme-wave {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+
+  .tt-marquee-track { transform: none; }
+  .tt-tilt { transform: none !important; }
+  .tt-skeleton-img,
+  .tt-skeleton-line { animation: none !important; background: rgba(255,255,255,0.06); }
+}

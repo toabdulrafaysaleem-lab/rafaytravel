@@ -1,0 +1,45 @@
+/* ============================================================
+   Travel Trip — Back Button Position Fix (Country Detail Page)
+   Har country ke detail page par "← Back" button ab hamesha
+   banner ke top-left corner mein rehta hai — country name
+   (e.g. "DE Germany") ke UPAR, neeche nahi.
+
+   Ye ek hi shared class (.btn-back-to-destinations) use hoti
+   hai sab 20 countries ke liye, isliye ye fix automatically
+   har country pe apply ho jata hai.
+
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo
+   (detail-banner-white-fix.css ke baad add karna behtar hai):
+   <link rel="stylesheet" href="back-button-position-fix.css">
+   ============================================================ */
+
+.detail-banner {
+  position: relative !important;
+}
+
+.btn-back-to-destinations {
+  position: absolute !important;
+  top: 2rem !important;
+  left: 2rem !important;
+  bottom: auto !important;
+  right: auto !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+.btn-back-to-destinations:hover {
+  color: var(--bg-darkest, #020c1b) !important;
+}
+
+.detail-banner-content {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+@media (max-width: 768px) {
+  .btn-back-to-destinations {
+    top: 1.25rem !important;
+    left: 1.25rem !important;
+  }
+}

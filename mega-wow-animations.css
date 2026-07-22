@@ -1,0 +1,478 @@
+/* ============================================================
+   Travel Trip — MEGA WOW ANIMATIONS v1.0
+   ============================================================
+   INDEX.HTML MEIN YE ADD KARO (premium-fx.css ke BAAD):
+   <link rel="stylesheet" href="mega-wow-animations.css">
+   ============================================================ */
+
+/* ============================================================
+   1. SHOOTING STARS BACKGROUND
+   ============================================================ */
+#tt-stars-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tt-star {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(100,255,218,0.9) 0%, transparent 100%);
+  border-radius: 50%;
+  animation: ttStarFall var(--dur, 2s) var(--delay, 0s) linear infinite;
+  opacity: 0;
+}
+
+@keyframes ttStarFall {
+  0%   { transform: translateY(-100px) rotate(var(--angle, 15deg)); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(110vh) rotate(var(--angle, 15deg)); opacity: 0; }
+}
+
+/* ============================================================
+   2. FLOATING GLOWING ORBS (Hero Background Layer)
+   ============================================================ */
+#tt-orb-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tt-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  animation: ttOrbFloat var(--dur, 12s) ease-in-out infinite alternate;
+}
+
+.tt-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #64ffda, transparent); top: -150px; left: -150px; --dur: 14s; }
+.tt-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #0ea5e9, transparent); top: 30%; right: -100px; --dur: 18s; }
+.tt-orb-3 { width: 350px; height: 350px; background: radial-gradient(circle, #0ea5e9, transparent); bottom: 10%; left: 20%; --dur: 11s; }
+.tt-orb-4 { width: 300px; height: 300px; background: radial-gradient(circle, #64ffda, transparent); bottom: -80px; right: 30%; --dur: 16s; }
+
+@keyframes ttOrbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, -40px) scale(1.1); }
+  100% { transform: translate(-30px, 30px) scale(0.95); }
+}
+
+/* ============================================================
+   3. NEON GLOW TEXT — Hero Title
+   ============================================================ */
+.hero-title {
+  text-shadow:
+    0 0 10px rgba(100,255,218,0.6),
+    0 0 30px rgba(100,255,218,0.35),
+    0 0 60px rgba(100,255,218,0.15);
+  animation: ttNeonPulse 3s ease-in-out infinite;
+}
+
+@keyframes ttNeonPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(100,255,218,0.6),
+      0 0 30px rgba(100,255,218,0.35),
+      0 0 60px rgba(100,255,218,0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(100,255,218,0.9),
+      0 0 50px rgba(100,255,218,0.55),
+      0 0 100px rgba(100,255,218,0.25),
+      0 0 150px rgba(14,165,233,0.15);
+  }
+}
+
+/* Section titles subtle glow */
+.section-title, h2.page-title {
+  animation: ttTitleGlow 4s ease-in-out infinite;
+}
+
+@keyframes ttTitleGlow {
+  0%, 100% { text-shadow: none; }
+  50%       { text-shadow: 0 0 20px rgba(100,255,218,0.3), 0 0 40px rgba(100,255,218,0.1); }
+}
+
+/* ============================================================
+   4. ANIMATED GRADIENT BORDER ON CARDS
+   ============================================================ */
+.country-card,
+.package-card,
+.hotel-card,
+.blog-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.country-card::after,
+.package-card::after,
+.hotel-card::after,
+.blog-card::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--border-angle, 0deg),
+    #64ffda, #0ea5e9, #0ea5e9, #64ffda, #64ffda
+  );
+  background-size: 300% 300%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: ttBorderSpin 4s linear infinite;
+}
+
+.country-card:hover::after,
+.package-card:hover::after,
+.hotel-card:hover::after,
+.blog-card:hover::after {
+  opacity: 1;
+}
+
+@keyframes ttBorderSpin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   5. STATS COUNT-UP ANIMATION (numbers ko special banana)
+   ============================================================ */
+.stat-number {
+  background: linear-gradient(135deg, #64ffda, #0ea5e9, #0ea5e9);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ttStatGradient 3s ease infinite;
+  display: inline-block;
+}
+
+@keyframes ttStatGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.stat-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(100,255,218,0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.stat-item:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================
+   6. TYPEWRITER CURSOR — Hero Tagline
+   ============================================================ */
+.tagline.tt-typewriter::after {
+  content: '|';
+  color: var(--accent-color);
+  animation: ttBlink 0.75s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes ttBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ============================================================
+   7. FLOATING CTA BUTTON (Hero main button)
+   ============================================================ */
+.hero-content .btn-primary,
+.hero-content .btn-accent,
+.category-quick-filters .filter-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content .btn-primary::before,
+.hero-content .btn-accent::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  animation: ttShimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes ttShimmer {
+  0%   { left: -75%; }
+  100% { left: 125%; }
+}
+
+/* Filter badge shine */
+.filter-badge:hover {
+  box-shadow: 0 0 20px rgba(100,255,218,0.4), 0 0 40px rgba(100,255,218,0.15);
+  transform: translateY(-3px) scale(1.05);
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ============================================================
+   8. RIPPLE CLICK EFFECT
+   ============================================================ */
+.tt-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(100,255,218,0.35);
+  transform: scale(0);
+  animation: ttRippleAnim 0.7s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ttRippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ============================================================
+   9. GERMANY CARD — ANIMATED SPOTLIGHT HOVER
+   ============================================================ */
+.germany-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.germany-card::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(100,255,218,0.12), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  opacity: 0;
+  z-index: 2;
+}
+
+.germany-card.tt-spotlight-active::before {
+  opacity: 1;
+}
+
+/* Badge pulse on germany card */
+.germany-card .badge-accent {
+  animation: ttBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes ttBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(100,255,218,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(100,255,218,0); }
+}
+
+/* ============================================================
+   10. PRELOADER UPGRADE — Dramatic Entry
+   ============================================================ */
+.preloader-overlay {
+  background: radial-gradient(ellipse at center, #0d1e36 0%, #020c1b 100%);
+}
+
+.animated-logo {
+  animation: ttLogoReveal 1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  opacity: 0;
+  transform: scale(0.5) translateY(20px);
+}
+
+@keyframes ttLogoReveal {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.preloader-sub {
+  animation: ttFadeUp 1.2s 0.4s ease forwards;
+  opacity: 0;
+}
+
+@keyframes ttFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+/* ============================================================
+   11. SCROLL REVEAL — Enhanced Stagger Entry
+   ============================================================ */
+.tt-reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.6s cubic-bezier(0.23,1,0.32,1),
+              transform 0.6s cubic-bezier(0.23,1,0.32,1);
+}
+
+.tt-reveal.tt-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger cards in grid */
+.destinations-grid .country-card:nth-child(1) { transition-delay: 0.05s; }
+.destinations-grid .country-card:nth-child(2) { transition-delay: 0.10s; }
+.destinations-grid .country-card:nth-child(3) { transition-delay: 0.15s; }
+.destinations-grid .country-card:nth-child(4) { transition-delay: 0.20s; }
+.destinations-grid .country-card:nth-child(5) { transition-delay: 0.25s; }
+.destinations-grid .country-card:nth-child(6) { transition-delay: 0.30s; }
+
+.packages-grid .package-card:nth-child(1) { transition-delay: 0.05s; }
+.packages-grid .package-card:nth-child(2) { transition-delay: 0.12s; }
+.packages-grid .package-card:nth-child(3) { transition-delay: 0.18s; }
+.packages-grid .package-card:nth-child(4) { transition-delay: 0.24s; }
+
+/* ============================================================
+   12. HEADER LOGO — Colorful Hover
+   ============================================================ */
+.logo span,
+.logo-text span {
+  background: linear-gradient(135deg, #64ffda, #0ea5e9, #0ea5e9);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ttStatGradient 4s ease infinite;
+}
+
+/* ============================================================
+   13. NAV LINK — Underline Glow on Hover
+   ============================================================ */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #64ffda, #0ea5e9);
+  transition: width 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 0 8px rgba(100,255,218,0.5);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   14. FOOTER — Animated Top Border
+   ============================================================ */
+#main-footer {
+  position: relative;
+}
+
+#main-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #64ffda, #0ea5e9, #0ea5e9, transparent);
+  background-size: 200% 100%;
+  animation: ttFooterLine 4s linear infinite;
+}
+
+@keyframes ttFooterLine {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* ============================================================
+   15. BOOKING MODAL — SUCCESS SHAKE
+   ============================================================ */
+@keyframes ttSuccessShake {
+  0%, 100% { transform: translateX(0) scale(1); }
+  20%       { transform: translateX(-6px) scale(1.01); }
+  40%       { transform: translateX(6px) scale(1.01); }
+  60%       { transform: translateX(-4px) scale(1.005); }
+  80%       { transform: translateX(4px) scale(1.005); }
+}
+
+.tt-success-anim {
+  animation: ttSuccessShake 0.5s cubic-bezier(0.36,0.07,0.19,0.97) both;
+}
+
+/* ============================================================
+   16. SCROLL TO TOP BUTTON — Animated Appear
+   ============================================================ */
+#tt-scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #64ffda, #0ea5e9);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #020c1b;
+  font-weight: bold;
+  box-shadow: 0 4px 20px rgba(100,255,218,0.4);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none;
+}
+
+#tt-scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+#tt-scroll-top:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 8px 30px rgba(100,255,218,0.55);
+}
+
+/* Glow ring around scroll-top button */
+#tt-scroll-top::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(100,255,218,0.4);
+  animation: ttRingPulse 2s ease-in-out infinite;
+}
+
+@keyframes ttRingPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%       { transform: scale(1.25); opacity: 0; }
+}
+
+/* ============================================================
+   17. MOBILE — Reduced motion fallback
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .tt-star,
+  .tt-orb,
+  .hero-title,
+  .stat-number,
+  .animated-logo,
+  #main-footer::before {
+    animation: none !important;
+  }
+}

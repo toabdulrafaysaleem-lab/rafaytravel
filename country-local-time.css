@@ -1,0 +1,79 @@
+/* ============================================================
+   Travel Trip — Country Local Time Widget — Styles
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="country-local-time.css">
+   ============================================================ */
+
+/* ── Detail page widget ── */
+.localtime-widget-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.localtime-widget-card:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-5px);
+}
+.localtime-widget-card .section-subheading { margin-bottom: 1rem; }
+
+.localtime-widget-card.tt-localtime-night {
+  background: linear-gradient(160deg, var(--bg-secondary) 60%, rgba(167, 139, 250, 0.08));
+}
+
+.localtime-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.localtime-icon {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.localtime-time-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.localtime-clock {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.localtime-period {
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.localtime-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 0.75rem;
+}
+.localtime-dot { opacity: 0.5; }
+#localtime-relative {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .localtime-icon { font-size: 2.2rem; }
+  .localtime-clock { font-size: 1.5rem; }
+}

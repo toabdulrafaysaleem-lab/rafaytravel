@@ -1,0 +1,68 @@
+/* ============================================================
+   Travel Trip — My Bookings Dashboard Hero Background Image
+   User login ke baad "My Bookings" pe click karne se jo
+   dashboard khulta hai, uske hero section mein background
+   image add karti hai — baaki hero sections (destinations-hero,
+   community-hero, admin-hero) jaisa hi style.
+
+   INDEX.HTML mein </head> se pehle, baaki CSS files ke saath
+   (style.css ke baad) add karo:
+   <link rel="stylesheet" href="my-bookings-hero-bg.css">
+   ============================================================ */
+
+.my-bookings-hero {
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  border-bottom: 1px solid var(--border-color);
+  padding: 4.5rem 0 2rem;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Dark gradient overlay — taake white text hamesha readable rahe */
+.my-bookings-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(2,12,27,0.82) 0%, rgba(2,12,27,0.55) 100%);
+  z-index: 0;
+}
+
+.my-bookings-hero .container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.my-bookings-hero .page-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  margin-bottom: 0.6rem;
+}
+
+.my-bookings-hero .page-desc {
+  color: rgba(255,255,255,0.88) !important;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  margin-top: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Mobile — background-attachment: fixed causes jank on iOS, so switch to scroll */
+@media (max-width: 768px) {
+  .my-bookings-hero {
+    background-attachment: scroll;
+    padding: 3rem 0;
+  }
+}

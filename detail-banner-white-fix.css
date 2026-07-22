@@ -1,0 +1,26 @@
+/* ============================================================
+   Travel Trip — Country Detail Banner — White Heading Fix
+   Har country detail page ka banner heading (e.g. "DE Germany",
+   "JP Japan") ab humesha white rehta hai, chahe light-theme ho
+   ya dark-theme — kyunki ye ek hi shared class hai jo sab 20
+   countries ke liye use hoti hai, ye fix automatically har
+   country pe apply ho jata hai.
+
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="detail-banner-white-fix.css">
+   ============================================================ */
+
+.detail-banner-content h1 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.detail-banner-content p {
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Overlay thora darker taake white text sabhi photos pe readable rahe */
+.detail-banner::before {
+  background: linear-gradient(0deg, rgba(2, 12, 27, 0.85) 0%, rgba(2, 12, 27, 0.35) 100%) !important;
+}

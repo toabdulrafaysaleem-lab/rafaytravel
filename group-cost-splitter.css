@@ -1,0 +1,137 @@
+/* ============================================================
+   Travel Trip — Group Cost Splitter — Styles
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="group-cost-splitter.css">
+   ============================================================ */
+
+.tt-split-card {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-glass, rgba(23, 42, 69, 0.75));
+  border: 1px solid var(--border-color, rgba(100, 255, 218, 0.1));
+  border-radius: var(--border-radius-md, 14px);
+}
+
+.tt-split-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tt-split-helper {
+  font-size: 0.78rem;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+
+.tt-split-control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tt-split-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #94a3b8);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tt-split-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tt-split-step-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.25);
+  color: #64ffda;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.tt-split-step-btn:hover {
+  background: rgba(100, 255, 218, 0.18);
+}
+.tt-split-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#tt-split-count-input {
+  width: 52px;
+  text-align: center;
+  background: rgba(100, 255, 218, 0.05);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 8px;
+  padding: 0.4rem 0.3rem;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+#tt-split-count-input:focus {
+  outline: none;
+  border-color: #64ffda;
+}
+
+.tt-split-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(100, 255, 218, 0.06);
+  border: 1px dashed rgba(100, 255, 218, 0.25);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.tt-split-result-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.tt-split-result-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #64ffda;
+}
+
+.tt-split-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tt-split-person-chip {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(100, 255, 218, 0.12);
+  color: var(--text-secondary, #cbd5e1);
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.tt-split-person-chip span {
+  color: #64ffda;
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .tt-split-control-row { flex-wrap: wrap; }
+  .tt-split-result { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+}

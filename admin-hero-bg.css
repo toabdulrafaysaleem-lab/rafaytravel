@@ -1,0 +1,60 @@
+/* ============================================================
+   Travel Trip — Admin Dashboard Hero Background Image
+   Admin Panel ("Admin Dashboard") ke hero section mein
+   background image add karti hai — baaki hero sections
+   (destinations-hero, blogs-hero, community-hero) jaisa hi style,
+   bas admin ke liye thora darker overlay taake stats/table
+   readable rahein.
+
+   INDEX.HTML mein </head> se pehle, baaki CSS files ke saath
+   (style.css ke baad) add karo:
+   <link rel="stylesheet" href="admin-hero-bg.css">
+   ============================================================ */
+
+.admin-hero {
+  position: relative;
+  background-color: var(--bg-secondary);
+  background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  border-bottom: 1px solid var(--border-color);
+  padding: 3.5rem 0;
+  overflow: hidden;
+}
+
+/* Dark overlay — admin panel ka text/stats hamesha readable rahein */
+.admin-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(2,12,27,0.88) 0%, rgba(2,12,27,0.72) 100%);
+  z-index: 0;
+}
+
+.admin-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-hero .page-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* Light theme: overlay thora halka, warna panel bohat andhera lagega */
+.light-theme .admin-hero::before {
+  background: linear-gradient(135deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.65) 100%);
+}
+
+/* Mobile — background-attachment: fixed causes jank on iOS, so switch to scroll */
+@media (max-width: 768px) {
+  .admin-hero {
+    background-attachment: scroll;
+    padding: 2.5rem 0;
+  }
+}

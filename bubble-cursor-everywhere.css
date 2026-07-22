@@ -1,0 +1,15 @@
+/* ============================================================
+   Travel Trip — Bubble Cursor Z-Index Fix
+   Bubble cursor (#tt-bubble) ko sabse upar guarantee karta hai —
+   koi bhi naya modal/overlay (loyalty points, alerts panel,
+   wishlist, AI chatbot, emergency SOS, admin modals, waghera)
+   ab ise chupa nahi sakega, chahe unka z-index kuch bhi ho.
+
+   INDEX.HTML mein color-theme.css ke BAAD, </head> se pehle
+   add karo (sab CSS files ke bilkul akhir mein):
+   <link rel="stylesheet" href="bubble-cursor-everywhere.css">
+   ============================================================ */
+
+#tt-bubble {
+  z-index: 2147483647 !important; /* max possible z-index — always on top */
+}

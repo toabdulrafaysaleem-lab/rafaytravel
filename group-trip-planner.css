@@ -1,0 +1,407 @@
+/* ============================================================
+   Travel Trip — Live Group Trip Planner — Styles
+   ============================================================ */
+
+/* ── Floating Action Button ── */
+#tt-trip-fab {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  background: linear-gradient(135deg, #0ea5e9, #0ea5e9);
+  border: none;
+  border-radius: 50px;
+  color: #020c1b;
+  font-weight: 800;
+  font-size: 0.85rem;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(167, 139, 250, 0.4);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+}
+#tt-trip-fab:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 32px rgba(167, 139, 250, 0.55);
+}
+.tt-trip-fab-label {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  #tt-trip-fab {
+    left: 14px;
+    bottom: 14px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* ── Modal Overlay ── */
+#tt-trip-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 12, 27, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 99996;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+#tt-trip-overlay.hidden { display: none !important; }
+
+#tt-trip-modal {
+  background: #0d1e36;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 20px;
+  padding: 1.75rem;
+  max-width: 640px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#tt-trip-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: rgba(167, 139, 250, 0.5);
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s, transform 0.2s;
+  z-index: 2;
+}
+#tt-trip-close:hover {
+  color: #0ea5e9;
+  transform: rotate(90deg);
+}
+
+.tt-trip-header h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.3rem;
+}
+.tt-trip-header p {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* ── Entry screen ── */
+.tt-trip-entry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 560px) {
+  .tt-trip-entry-grid { grid-template-columns: 1fr; }
+}
+
+.tt-trip-entry-card {
+  background: rgba(167, 139, 250, 0.05);
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 14px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.tt-trip-entry-card h4 {
+  font-size: 0.9rem;
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.tt-trip-entry-card input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: #e2f4ff;
+  font-size: 0.82rem;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+.tt-trip-entry-card input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+}
+
+.tt-trip-picker-label {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.tt-trip-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.tt-trip-picker-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  color: #cbd5e1;
+  padding: 0.35rem 0.65rem;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: all 0.2s ease;
+}
+.tt-trip-picker-chip.selected {
+  background: linear-gradient(135deg, #0ea5e9, #0ea5e9);
+  color: #020c1b;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.tt-trip-primary-btn,
+.tt-trip-secondary-btn {
+  margin-top: auto;
+  padding: 0.7rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tt-trip-primary-btn {
+  background: linear-gradient(135deg, #0ea5e9, #0ea5e9);
+  color: #020c1b;
+}
+.tt-trip-secondary-btn {
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.25) !important;
+  color: #64ffda;
+}
+.tt-trip-primary-btn:hover,
+.tt-trip-secondary-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Voting board ── */
+.tt-trip-board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+  flex-wrap: wrap;
+}
+.tt-trip-board-header h2 {
+  font-size: 1.2rem;
+  color: #f8fafc;
+  margin-bottom: 0.2rem;
+}
+.tt-trip-room-code {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.tt-trip-room-code strong {
+  color: #0ea5e9;
+}
+
+.tt-trip-share-btn {
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  color: #0ea5e9;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+.tt-trip-share-btn:hover {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.tt-trip-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.tt-trip-option {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(167, 139, 250, 0.1);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  transition: border-color 0.3s ease;
+}
+.tt-trip-option.leading {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.04);
+}
+
+.tt-trip-option-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.tt-trip-option-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.tt-trip-crown {
+  margin-left: 4px;
+}
+.tt-trip-option-count {
+  font-size: 0.75rem;
+  color: #64ffda;
+  font-weight: 700;
+}
+
+.tt-trip-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+.tt-trip-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #0ea5e9);
+  border-radius: 6px;
+  transition: width 0.5s cubic-bezier(0.23,1,0.32,1);
+}
+.tt-trip-option.leading .tt-trip-bar-fill {
+  background: linear-gradient(90deg, #64ffda, #64ffda);
+}
+
+.tt-trip-vote-btn {
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.25);
+  color: #64ffda;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.tt-trip-vote-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(100, 255, 218, 0.25);
+}
+.tt-trip-vote-btn.voted {
+  background: linear-gradient(135deg, #64ffda, #0ea5e9);
+  color: #020c1b;
+}
+
+/* ── Comments ── */
+.tt-trip-comments-section {
+  border-top: 1px dashed rgba(167, 139, 250, 0.2);
+  padding-top: 1.2rem;
+}
+.tt-trip-comments-section h4 {
+  font-size: 0.85rem;
+  color: #f8fafc;
+  margin-bottom: 0.7rem;
+}
+
+.tt-trip-comments-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 160px;
+  overflow-y: auto;
+  margin-bottom: 0.8rem;
+}
+
+.tt-trip-empty {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.tt-trip-comment {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+}
+.tt-trip-comment-author {
+  color: #0ea5e9;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.tt-trip-comment-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+#tt-trip-comment-input {
+  flex: 1;
+  background: rgba(167, 139, 250, 0.05);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  color: #e2f4ff;
+  font-size: 0.82rem;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+#tt-trip-comment-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+}
+#tt-trip-comment-send {
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  color: #0ea5e9;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+#tt-trip-comment-send:hover {
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.tt-trip-leave-btn {
+  margin-top: 1.3rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  width: 100%;
+}
+.tt-trip-leave-btn:hover {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.tt-trip-error {
+  text-align: center;
+  color: #ef4444;
+  padding: 2rem 0;
+}

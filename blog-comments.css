@@ -1,0 +1,311 @@
+/* ============================================================
+   Travel Trip — Blog Comments / Discussion Section — Styles
+   Har blog article ke neeche discussion thread add karti hai.
+
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="blog-comments.css">
+   ============================================================ */
+
+.tt-blogc-section {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color, rgba(100, 255, 218, 0.1));
+}
+
+.tt-blogc-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary, #f8fafc);
+  margin-bottom: 0.4rem;
+}
+.tt-blogc-heading span {
+  color: var(--accent-color, #64ffda);
+}
+
+.tt-blogc-helper {
+  font-size: 0.82rem;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 1.3rem;
+  line-height: 1.5;
+}
+
+/* ── Composer ── */
+.tt-blogc-composer {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.tt-blogc-composer-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-gradient, linear-gradient(135deg, #64ffda, #0ea5e9));
+  color: var(--bg-darkest, #020c1b);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tt-blogc-composer-body {
+  flex: 1;
+}
+
+#tt-blogc-input {
+  width: 100%;
+  background: rgba(100, 255, 218, 0.05);
+  border: 1px solid var(--border-color, rgba(100, 255, 218, 0.15));
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  color: var(--text-primary, #e2f4ff);
+  font-size: 0.85rem;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  resize: vertical;
+  margin-bottom: 0.6rem;
+}
+#tt-blogc-input:focus {
+  outline: none;
+  border-color: var(--accent-color, #64ffda);
+}
+
+.tt-blogc-composer-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.tt-blogc-char-count {
+  font-size: 0.72rem;
+  color: var(--text-muted, #64748b);
+  margin-right: auto;
+}
+
+#tt-blogc-post-btn {
+  background: var(--accent-gradient, linear-gradient(135deg, #64ffda, #0ea5e9));
+  color: var(--bg-darkest, #020c1b);
+  border: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+#tt-blogc-post-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+#tt-blogc-post-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Sort row ── */
+.tt-blogc-sort-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.tt-blogc-count {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #94a3b8);
+  font-weight: 600;
+}
+#tt-blogc-sort-select {
+  background: rgba(100, 255, 218, 0.06);
+  border: 1px solid var(--border-color, rgba(100, 255, 218, 0.2));
+  color: var(--text-primary, #e2f4ff);
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ── Comments list ── */
+.tt-blogc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.tt-blogc-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted, #64748b);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.tt-blogc-item {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.tt-blogc-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(100, 255, 218, 0.12);
+  color: var(--accent-color, #64ffda);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(100, 255, 218, 0.25);
+}
+
+.tt-blogc-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tt-blogc-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.tt-blogc-author {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+}
+
+.tt-blogc-time {
+  font-size: 0.7rem;
+  color: var(--text-muted, #64748b);
+}
+
+.tt-blogc-text {
+  font-size: 0.86rem;
+  color: var(--text-secondary, #cbd5e1);
+  line-height: 1.6;
+  margin-bottom: 0.4rem;
+  word-wrap: break-word;
+}
+
+.tt-blogc-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.tt-blogc-reply-btn,
+.tt-blogc-delete-btn {
+  background: none;
+  border: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+.tt-blogc-reply-btn {
+  color: var(--accent-color, #64ffda);
+}
+.tt-blogc-reply-btn:hover { text-decoration: underline; }
+.tt-blogc-delete-btn {
+  color: #64748b;
+}
+.tt-blogc-delete-btn:hover { color: #ef4444; }
+
+/* ── Reply input ── */
+.tt-blogc-reply-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.tt-blogc-reply-input-wrap.hidden { display: none; }
+
+.tt-blogc-reply-input {
+  flex: 1;
+  background: rgba(100, 255, 218, 0.05);
+  border: 1px solid var(--border-color, rgba(100, 255, 218, 0.15));
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  color: var(--text-primary, #e2f4ff);
+  font-size: 0.78rem;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+.tt-blogc-reply-input:focus {
+  outline: none;
+  border-color: var(--accent-color, #64ffda);
+}
+
+.tt-blogc-reply-send {
+  background: rgba(100, 255, 218, 0.1);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  color: var(--accent-color, #64ffda);
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+.tt-blogc-reply-send:hover {
+  background: rgba(100, 255, 218, 0.18);
+}
+
+/* ── Nested replies ── */
+.tt-blogc-replies {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(100, 255, 218, 0.12);
+}
+
+.tt-blogc-reply-item {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.tt-blogc-reply-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--accent-secondary, #0ea5e9);
+  font-weight: 800;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+
+.tt-blogc-reply-text-wrap {
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.tt-blogc-reply-author {
+  color: var(--accent-secondary, #0ea5e9);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.tt-blogc-reply-text {
+  color: var(--text-secondary, #94a3b8);
+}
+.tt-blogc-reply-time {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted, #64748b);
+  margin-top: 2px;
+}
+
+@media (max-width: 480px) {
+  .tt-blogc-composer { gap: 0.6rem; }
+  .tt-blogc-sort-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}

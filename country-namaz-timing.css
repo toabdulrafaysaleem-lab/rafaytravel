@@ -1,0 +1,182 @@
+/* ============================================================
+   Travel Trip — Namaz (Prayer) Timings Widget — Styles
+   INDEX.HTML mein style.css ke BAAD, </head> se pehle add karo:
+   <link rel="stylesheet" href="country-namaz-timing.css">
+   ============================================================ */
+
+.namaz-widget-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  transition: var(--transition-smooth);
+}
+.namaz-widget-card:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-5px);
+}
+.namaz-widget-card .section-subheading { margin-bottom: 0.4rem; }
+
+.namaz-widget-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+/* ── Loading / error states ── */
+.namaz-widget-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0;
+}
+.namaz-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(var(--accent-rgb), 0.2);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: namazSpin 0.8s linear infinite;
+}
+@keyframes namazSpin { to { transform: rotate(360deg); } }
+
+.namaz-widget-content.hidden,
+.namaz-widget-loading.hidden,
+.namaz-widget-error.hidden {
+  display: none;
+}
+
+.namaz-widget-error {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem 0;
+  line-height: 1.6;
+}
+#namaz-retry-btn {
+  display: block;
+  margin: 0.6rem auto 0;
+  background: var(--accent-gradient, linear-gradient(135deg, #64ffda, #0ea5e9));
+  color: var(--bg-darkest, #020c1b);
+  border: none;
+  padding: 0.4rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+}
+
+/* ── Next prayer hero ── */
+.namaz-next-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(var(--accent-rgb), 0.07);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.1rem;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.namaz-next-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+.namaz-next-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+.namaz-next-countdown {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.namaz-next-countdown span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Prayer times grid ── */
+.namaz-times-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 480px) {
+  .namaz-times-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.namaz-time-cell {
+  text-align: center;
+  padding: 0.6rem 0.3rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  transition: var(--transition-fast);
+}
+.namaz-time-cell.active {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: var(--accent-color);
+}
+.namaz-time-icon { font-size: 1.1rem; display: block; margin-bottom: 0.2rem; }
+.namaz-time-name {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+.namaz-time-value {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.namaz-time-cell.active .namaz-time-value { color: var(--accent-color); }
+
+/* ── Footer ── */
+.namaz-widget-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.namaz-hijri-date { color: var(--text-secondary); font-weight: 600; }
+#namaz-refresh-btn {
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  color: var(--accent-color);
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-primary, 'Outfit', sans-serif);
+  transition: all 0.25s ease;
+}
+#namaz-refresh-btn:hover {
+  background: rgba(var(--accent-rgb), 0.18);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,561 @@
+/* ============================================================
+   Travel Trip — ULTRA ATTRACT ANIMATIONS v1.0
+   Brand new effects — existing files mein NAHI hain
+   index.html mein New-animations.css ke BAAD add karo:
+   <link rel="stylesheet" href="ultra-attract.css">
+   ============================================================ */
+
+/* ============================================================
+   1. HERO — CINEMATIC PARALLAX LAYERS
+   Hero background alag alag speed pe move karta hai depth ke saath
+   ============================================================ */
+.hero {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+
+.hero-bg-img {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* Ken Burns zoom on hero image */
+@keyframes uaKenBurns {
+  0%   { transform: scale(1)    translateX(0)    translateY(0); }
+  25%  { transform: scale(1.06) translateX(-1%)  translateY(-0.5%); }
+  50%  { transform: scale(1.1)  translateX(1%)   translateY(-1%); }
+  75%  { transform: scale(1.06) translateX(-0.5%) translateY(0.5%); }
+  100% { transform: scale(1)    translateX(0)    translateY(0); }
+}
+
+.hero-bg-img {
+  animation: uaKenBurns 18s ease-in-out infinite;
+}
+
+/* ============================================================
+   2. HERO TITLE — WORD-BY-WORD BOUNCE IN
+   ============================================================ */
+@keyframes uaWordBounce {
+  0%   { opacity: 0; transform: translateY(60px) rotateX(-40deg); }
+  60%  { opacity: 1; transform: translateY(-8px) rotateX(5deg); }
+  80%  { transform: translateY(3px) rotateX(-2deg); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+.ua-word {
+  display: inline-block;
+  opacity: 0;
+  animation: uaWordBounce 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+/* ============================================================
+   3. FLOATING TRAVEL EMOJIS BACKGROUND
+   ============================================================ */
+#ua-emoji-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ua-emoji {
+  position: absolute;
+  font-size: 1.8rem;
+  opacity: 0;
+  animation: uaEmojiFloat var(--dur, 12s) var(--delay, 0s) ease-in-out infinite;
+  filter: blur(0px);
+  user-select: none;
+}
+
+@keyframes uaEmojiFloat {
+  0%   { opacity: 0;    transform: translateY(110vh) rotate(0deg) scale(0.5); }
+  10%  { opacity: 0.18; }
+  50%  { opacity: 0.22; transform: translateY(50vh) rotate(var(--spin, 180deg)) scale(1); }
+  90%  { opacity: 0.1; }
+  100% { opacity: 0;    transform: translateY(-10vh) rotate(var(--spin2, 360deg)) scale(0.6); }
+}
+
+/* ============================================================
+   4. CARD HOVER — 3D FLIP PREVIEW
+   Card hover pe peeche ka content ghoomta hua dikhta hai
+   ============================================================ */
+.country-card,
+.package-card,
+.blog-card,
+.hotel-card {
+  transform-style: preserve-3d;
+}
+
+/* Shine sweep on card hover — upgraded */
+@keyframes uaCardShine {
+  0%   { left: -100%; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { left: 150%; opacity: 0; }
+}
+
+.country-card:hover .ua-shine,
+.package-card:hover .ua-shine,
+.blog-card:hover .ua-shine {
+  animation: uaCardShine 0.7s ease forwards;
+}
+
+.ua-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+  transform: skewX(-15deg);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ============================================================
+   5. PRICE TAG — PULSE + COLOR CYCLE
+   ============================================================ */
+@keyframes uaPriceGlow {
+  0%   { color: #64ffda; text-shadow: 0 0 10px rgba(100,255,218,0.5); }
+  33%  { color: #0ea5e9; text-shadow: 0 0 10px rgba(251,191,36,0.5); }
+  66%  { color: #0ea5e9; text-shadow: 0 0 10px rgba(167,139,250,0.5); }
+  100% { color: #64ffda; text-shadow: 0 0 10px rgba(100,255,218,0.5); }
+}
+
+.price-value,
+.pkg-pricing .price-value,
+.stat-number {
+  animation: uaPriceGlow 4s ease-in-out infinite;
+}
+
+/* ============================================================
+   6. SECTION ENTRY — CURTAIN REVEAL (LEFT TO RIGHT)
+   ============================================================ */
+@keyframes uaCurtainReveal {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 0.3; }
+  100% { clip-path: inset(0 0% 0 0);   opacity: 1; }
+}
+
+.ua-curtain {
+  animation: uaCurtainReveal 0.9s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  opacity: 0;
+}
+
+/* ============================================================
+   7. FLOATING WHATSAPP BUTTON — REMOVED
+   ============================================================ */
+
+/* ============================================================
+   8. HERO STATS — ANIMATED ODOMETER STYLE NUMBER
+   ============================================================ */
+@keyframes uaOdometer {
+  0%   { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+.ua-odometer-digit {
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 1.2em;
+  vertical-align: bottom;
+}
+
+.ua-odometer-digit span {
+  animation: uaOdometer 0.4s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+
+/* ============================================================
+   9. SECTION HEADING — HIGHLIGHT UNDERLINE DRAW
+   ============================================================ */
+.section-title,
+.page-title,
+h2.section-title {
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after,
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #64ffda, #0ea5e9, #0ea5e9);
+  border-radius: 2px;
+  transition: width 1s cubic-bezier(0.23,1,0.32,1);
+  box-shadow: 0 0 12px rgba(100,255,218,0.5);
+}
+
+.section-title.ua-underline-drawn::after,
+.page-title.ua-underline-drawn::after {
+  width: 100%;
+}
+
+/* ============================================================
+   10. PACKAGE CARDS — RIBBON / HOT DEAL BADGE
+   ============================================================ */
+.ua-hot-ribbon {
+  position: absolute;
+  top: 16px;
+  right: -8px;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 14px 5px 10px;
+  border-radius: 3px 0 0 3px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 12px rgba(239,68,68,0.4);
+  animation: uaRibbonPulse 2s ease-in-out infinite;
+  z-index: 10;
+}
+
+.ua-hot-ribbon::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 14px solid #c2410c;
+  border-right: 8px solid transparent;
+  border-bottom: 14px solid #c2410c;
+}
+
+@keyframes uaRibbonPulse {
+  0%, 100% { box-shadow: 0 3px 12px rgba(239,68,68,0.4); }
+  50%       { box-shadow: 0 3px 25px rgba(239,68,68,0.7), 0 0 40px rgba(239,68,68,0.2); }
+}
+
+/* ============================================================
+   11. MOUSE FOLLOWER — MAGNETIC DOT
+   ============================================================ */
+#ua-mag-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #64ffda;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.3s;
+  box-shadow: 0 0 12px rgba(100,255,218,0.8);
+  mix-blend-mode: screen;
+}
+
+#ua-mag-dot.ua-hovered {
+  width: 40px;
+  height: 40px;
+  background: rgba(100,255,218,0.15);
+  box-shadow: 0 0 25px rgba(100,255,218,0.4);
+}
+
+/* ============================================================
+   12. HERO CTA BUTTON — ELECTRIC BORDER
+   ============================================================ */
+@keyframes uaElectricBorder {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.btn-primary,
+.btn-accent {
+  position: relative;
+}
+
+.btn-primary::before,
+.btn-accent::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--ua-angle, 0deg),
+    #64ffda, #0ea5e9, #0ea5e9, #f97316, #64ffda
+  );
+  background-size: 300% 300%;
+  z-index: -1;
+  opacity: 0;
+  animation: uaElectricBorder 3s linear infinite;
+  transition: opacity 0.3s ease;
+  border-radius: calc(inherit + 2px);
+}
+
+.btn-primary:hover::before,
+.btn-accent:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================
+   13. HERO SUBTITLE — TYPEWRITER WITH COLOR WORDS
+   ============================================================ */
+@keyframes uaColorWord {
+  0%   { color: inherit; }
+  50%  { color: #64ffda; }
+  100% { color: inherit; }
+}
+
+.ua-color-word {
+  animation: uaColorWord 3s ease-in-out infinite;
+}
+
+.ua-color-word:nth-child(2) { animation-delay: 1s; }
+.ua-color-word:nth-child(3) { animation-delay: 2s; }
+
+/* ============================================================
+   14. SCROLL INDICATOR — ANIMATED MOUSE ICON
+   ============================================================ */
+#ua-scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.7;
+  animation: uaScrollHintFade 3s 2s ease-in-out infinite;
+}
+
+@keyframes uaScrollHintFade {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  50%       { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+}
+
+.ua-scroll-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(100,255,218,0.6);
+  border-radius: 12px;
+  position: relative;
+}
+
+.ua-scroll-wheel {
+  width: 4px;
+  height: 8px;
+  background: #64ffda;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: uaWheelScroll 1.5s ease-in-out infinite;
+}
+
+@keyframes uaWheelScroll {
+  0%   { top: 6px; opacity: 1; }
+  100% { top: 22px; opacity: 0; }
+}
+
+.ua-scroll-arrow {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid rgba(100,255,218,0.6);
+  border-bottom: 2px solid rgba(100,255,218,0.6);
+  transform: rotate(45deg);
+  margin-top: -4px;
+}
+
+/* ============================================================
+   15. CARD IMAGE — ZOOM + COLOR SHIFT ON HOVER
+   ============================================================ */
+@keyframes uaImgColorize {
+  0%   { filter: saturate(1) brightness(1); }
+  100% { filter: saturate(1.4) brightness(1.08) hue-rotate(10deg); }
+}
+
+.country-card:hover .country-card-img-box img,
+.package-card:hover img,
+.blog-card:hover .blog-card-img img {
+  animation: uaImgColorize 0.4s ease forwards;
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   16. STAT SECTION — EXPLOSION PARTICLES ON HOVER
+   ============================================================ */
+@keyframes uaStatParticle {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--px, 30px), var(--py, -40px)) scale(0); opacity: 0; }
+}
+
+.ua-stat-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64ffda;
+  pointer-events: none;
+  animation: uaStatParticle 0.7s ease-out forwards;
+}
+
+/* ============================================================
+   17. FOOTER LOGO — NEON SIGN FLICKER
+   ============================================================ */
+@keyframes uaNeonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 5px  #64ffda,
+      0 0 15px #64ffda,
+      0 0 30px #64ffda,
+      0 0 60px #0ea5e9;
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    opacity: 0.8;
+  }
+}
+
+footer .logo span:last-child,
+footer .logo-text span {
+  animation: uaNeonFlicker 6s 4s ease-in-out infinite;
+}
+
+/* ============================================================
+   18. HEADER — GLASS BLUR INTENSIFY ON SCROLL
+   ============================================================ */
+#main-header {
+  transition: backdrop-filter 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+#main-header.ua-scrolled {
+  backdrop-filter: blur(24px) saturate(180%);
+  background: rgba(2, 12, 27, 0.85) !important;
+  box-shadow: 0 2px 40px rgba(100,255,218,0.08), 0 1px 0 rgba(100,255,218,0.1);
+}
+
+/* ============================================================
+   19. IMAGE SECTION — PARALLAX TILT ON MOUSE
+   ============================================================ */
+.about-visual img,
+.germany-card-image img,
+.famous-spot-card img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 16px;
+}
+
+.about-visual:hover img,
+.germany-card-image:hover img {
+  box-shadow: 0 30px 80px rgba(2,12,27,0.6), 0 0 0 1px rgba(100,255,218,0.15);
+}
+
+/* ============================================================
+   20. BOOKING MODAL — STEP PROGRESS GLOW
+   ============================================================ */
+@keyframes uaStepGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(100,255,218,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(100,255,218,0); }
+}
+
+.step-indicator.active {
+  animation: uaStepGlow 1.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   21. COUNTRY CARD — DESTINATION TAG FLOATING
+   ============================================================ */
+@keyframes uaTagFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%       { transform: translateY(-5px) rotate(1deg); }
+}
+
+.college-tag,
+.filter-badge {
+  animation: uaTagFloat calc(2s + var(--i, 0) * 0.3s) ease-in-out infinite;
+}
+
+.college-tag:nth-child(1) { --i: 0; }
+.college-tag:nth-child(2) { --i: 1; }
+.college-tag:nth-child(3) { --i: 2; }
+.college-tag:nth-child(4) { --i: 3; }
+
+/* ============================================================
+   22. PRELOADER — AIRPORT DEPARTURE BOARD TEXT
+   ============================================================ */
+@keyframes uaDepartureTick {
+  0%   { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.preloader-sub {
+  overflow: hidden;
+  border-right: 2px solid #64ffda;
+  white-space: nowrap;
+  animation: 
+    uaTypingText 2s steps(45) 0.5s both,
+    uaBlinker 0.7s step-end infinite 2.5s;
+}
+
+@keyframes uaTypingText {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes uaBlinker {
+  0%, 100% { border-color: #64ffda; }
+  50%       { border-color: transparent; }
+}
+
+/* ============================================================
+   23. MOBILE — BOTTOM NAV GLOW DOTS
+   ============================================================ */
+@media (max-width: 768px) {
+  .nav-link.active::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background: #64ffda;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(100,255,218,0.8);
+    animation: uaNavDot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes uaNavDot {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50%       { transform: translateX(-50%) scale(1.5); opacity: 0.6; }
+  }
+}
+
+/* ============================================================
+   24. LIGHT THEME SUPPORT
+   ============================================================ */
+.light-theme .ua-hot-ribbon {
+  box-shadow: 0 3px 12px rgba(239,68,68,0.3);
+}
+
+
+.light-theme footer .logo span:last-child {
+  animation: none;
+}
+
+/* ============================================================
+   25. REDUCED MOTION FALLBACK
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-img,
+  .ua-emoji,
+  .ua-word,
+  .price-value,
+  footer .logo span,
+  .preloader-sub {
+    animation: none !important;
+  }
+}
